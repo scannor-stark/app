@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Gestión de Agencias Navieras - SERVIPOR2022C.A</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('images/fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .container {
+      max-width: 400px;
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    h1, h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: #f0c14b;
+      text-align: center;
+      text-shadow: 0 0 6px rgba(0,0,0,0.7);
+    }
+    h1 {
+      font-size: 1.8rem;
+    }
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #f0c14b;
+      padding-bottom: 6px;
+    }
+    .navieras-list {
+      background: rgba(0,0,0,0.55);
+      border-radius: 10px;
+      padding: 15px;
+      max-height: 320px;
+      overflow-y: auto;
+      box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+    }
+    .naviera-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f0c14b33;
+      padding: 8px 0;
+    }
+    .naviera-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background-color: #f0c14b33;
+      flex-shrink: 0;
+      object-fit: contain;
+      box-shadow: 0 0 5px 1px #f0c14baa;
+    }
+    .naviera-text {
+      flex-grow: 1;
+      margin-left: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .naviera-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .naviera-rif {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #f0c14bcc;
+    }
+    .naviera-address {
+      font-size: 0.85rem;
+      color: #eee;
+    }
+    /* Scrollbar styling for webkit */
+    .navieras-list::-webkit-scrollbar {
+      width: 8px;
+    }
+    .navieras-list::-webkit-scrollbar-thumb {
+      background-color: #f0c14baa;
+      border-radius: 4px;
+    }
+    .navieras-btn {
+      background: linear-gradient(90deg, #f0c14b 60%, #fff700 100%);
+      color: #222;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px 0 #f0c14b55;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .navieras-btn:hover {
+      background: #fff700;
+      color: #f0c14b;
+      transform: scale(1.04);
+    }
+
+    form {
+      background: rgba(0,0,0,0.55);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label {
+      font-weight: 600;
+      color: #f0c14b;
+      margin-bottom: 3px;
+    }
+    input {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+      font-family: 'Open Sans', sans-serif;
+    }
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 5px 2px #f0c14b;
+    }
+    button {
+      padding: 12px 0;
+      background-color: #f0c14b;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #222;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #d5ac2b;
+    }
+    .no-navieras {
+      text-align: center;
+      font-style: italic;
+      color: #ccc;
+      margin-top: 10px;
+    }
+    .logo-preview {
+      width: 80px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 6px;
+      margin-top: 6px;
+      box-shadow: 0 0 6px #f0c14bcc;
+    }
+    @media (max-height: 600px) {
+      .container {
+        min-height: 100vh;
+        padding: 15px;
+      }
+      .navieras-list {
+        max-height: 250px;
+      }
+	.navieras-btn {
+      background: linear-gradient(90deg, #f0c14b 60%, #fff700 100%);
+      color: #222;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px 0 #f0c14b55;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .navieras-btn:hover {
+      background: #fff700;
+      color: #f0c14b;
+      transform: scale(1.04);
+    }
+}
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Gestión de agencias navieras">
+
+    <h1>SERVIPOR2022C.A</h1>
+
+    <section aria-labelledby="navieras-select-title">
+      <h2 id="navieras-select-title">Seleccionar Agencia Naviera</h2>
+      <div class="navieras-list" id="navierasList" role="list" aria-describedby="noNavierasMsg">
+        </div>
+      <p id="noNavierasMsg" class="no-navieras" hidden>No hay agencias registradas.</p>
+    </section>
+	<button class="navieras-btn" id="volverBtn">Volver</button>
+  </div>
+
+  <script>
+    const navierasKey = 'servipor_navieras';
+
+    let navieras = [];
+
+    function loadNavieras() {
+      const data = localStorage.getItem(navierasKey);
+      if (data) {
+        navieras = JSON.parse(data);
+      } else {
+        navieras = [];
+        saveNavieras();
+      }
+    }
+
+    function saveNavieras() {
+      localStorage.setItem(navierasKey, JSON.stringify(navieras));
+    }
+
+    function generateId() {
+      return 'n_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    function renderNavieras() {
+      const container = document.getElementById('navierasList');
+      container.innerHTML = '';
+      if (navieras.length === 0) {
+        document.getElementById('noNavierasMsg').hidden = false;
+        return;
+      } else {
+        document.getElementById('noNavierasMsg').hidden = true;
+      }
+
+      navieras.forEach(naviera => {
+        const div = document.createElement('div');
+        div.className = 'naviera-item';
+
+        const logoImg = document.createElement('img');
+        logoImg.className = 'naviera-logo';
+        if(naviera.logo){
+          logoImg.src = naviera.logo;
+          logoImg.alt = `Logo de ${naviera.legalName}`;
+        } else {
+          logoImg.alt = 'Logo no disponible';
+          logoImg.src = 'https://cdn-icons-png.flaticon.com/512/3014/3014866.png';
+          logoImg.style.opacity = '0.6';
+        }
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'naviera-text';
+
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'naviera-name';
+        nameDiv.textContent = naviera.legalName;
+
+        const rifDiv = document.createElement('div');
+        rifDiv.className = 'naviera-rif';
+        rifDiv.textContent = `RIF: ${naviera.rif}`;
+
+        const addressDiv = document.createElement('div');
+        addressDiv.className = 'naviera-address';
+        addressDiv.textContent = naviera.fiscalAddress;
+
+        textDiv.appendChild(nameDiv);
+        textDiv.appendChild(rifDiv);
+        textDiv.appendChild(addressDiv);
+
+        div.appendChild(logoImg);
+        div.appendChild(textDiv);
+
+        container.appendChild(div);
+      });
+    }
+
+    // Image preview handler
+    const logoInput = document.getElementById('logo');
+    const logoPreview = document.getElementById('logoPreview');
+    logoInput.addEventListener('change', () => {
+      if (logoInput.files.length > 0) {
+        const file = logoInput.files[0];
+        const reader = new FileReader();
+        reader.onload = () => {
+          logoPreview.src = reader.result;
+          logoPreview.hidden = false;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        logoPreview.src = '';
+        logoPreview.hidden = true;
+      }
+    });
+
+    document.getElementById('addNavieraForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // Read image if available
+      let logoData = null;
+      if (form.logo.files.length > 0) {
+        logoData = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(form.logo.files[0]);
+        });
+      }
+
+      const newNaviera = {
+        id: generateId(),
+        logo: logoData,
+        legalName: form.legalName.value.trim(),
+        fiscalAddress: form.fiscalAddress.value.trim(),
+        rif: form.rif.value.trim(),
+      };
+
+      navieras.push(newNaviera);
+      saveNavieras();
+      renderNavieras();
+      form.reset();
+      logoPreview.src = '';
+      logoPreview.hidden = true;
+      alert('Agencia naviera agregada correctamente.');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadNavieras();
+      renderNavieras();
+    });
+	   volverBtn.addEventListener('click', function() {
+      window.location.href = 'agenda-nueva.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficio de Solicitud de Acceso bolipuerto</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 11pt;
+            line-height: 1.2; /* Ajustado para un interlineado más compacto y legible, similar a un PDF */
+            color: #000000;
+        }
+
+        /* Contenedor principal para centrar el contenido y aplicar márgenes de página */
+	.container {
+   	    width: 21cm; /* Ancho de una página A4 */
+            min-height: 29.7cm; /* Altura de una página A4 */
+            margin: 0 auto;
+            padding: 1.5cm 1.5cm 1.5cm 2.5cm; /* Márgenes: Top, Right, Bottom, Left */
+            box-sizing: border-box;
+            position: relative; 
+}
+
+/* Estilos para el logo en el encabezado */
+	.logo-header {
+            position: absolute; /* Posicionamiento absoluto */
+            top: 0.7cm; /* Alineado con el margen superior de la página, ajusta si es necesario */
+            left: 2.5cm; /* Alineado con el margen izquierdo de la página, ajusta si es necesario */
+            width: 70px; /* Tamaño del logo. AJUSTA ESTE VALOR según necesites para que coincida con el PDF */
+            height: auto; /* Mantiene la proporción de la imagen */
+            z-index: 10; /* Asegura que el logo esté por encima de otros elementos si hay solapamiento */
+}
+
+/* Estilos para el encabezado de la empresa */
+	.header {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 9pt;
+            /* AÑADIDO: Crear espacio para el logo, empujando el texto del encabezado hacia abajo */
+            /* Calcula: altura del logo (ej. 80px) + margen deseado debajo del logo (ej. 10px) = 90px */
+  
+}
+ 	.header p {
+            margin: 2px 0;
+            color: #000000;
+}
+	.header strong {
+            font-weight: bold;
+}
+        }
+
+        /* Fecha y destinatario */
+        .date-recipient {
+            margin-top: 50px; /* Ajustado */
+            margin-bottom: 20px; /* Ajustado */
+            text-align: left;
+            font-size: 10pt;
+        }
+        .date-recipient .right-align {
+            text-align: right;
+        }
+        .date-recipient p {
+            margin: 0; /* Elimina los márgenes predeterminados de los párrafos */
+            padding: 0; /* Asegura que no haya padding que agregue espacio */
+            line-height: 1.1; /* Puedes ajustar este valor si necesitas un interlineado muy apretado para esta sección */
+        }
+        .date-recipient p.right-align {
+            margin-bottom: 5px; /* Un pequeño margen solo para este párrafo si lo deseas */
+        }
+
+        /* Cuerpo del Oficio */
+        .body-content {
+            margin-bottom: 0; /* Ajustado a 0, ya que el espacio lo dará la siguiente sección */
+            text-align: justify;
+        }
+        .body-content p:first-of-type {
+            margin-bottom: 8px; /* Ajustado */
+            text-indent: 2cm; /* Ajuste aplicado aquí para la sangría de primera línea */
+        }
+        /* Elimina el margen inferior del ÚLTIMO párrafo en .body-content */
+        .body-content p:last-child {
+            margin-bottom: 0;
+        }
+        /* Listas de Personal y Vehículos */
+        .list-section {
+            margin-top: 0px; /* Este margen controlará el espacio entre el párrafo final del body-content y la lista */
+            margin-bottom: 15px; /* Ajustado */
+        }
+       
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+	   
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 5px 8px; /* Ajustado para reducir el padding */
+            text-align: left;
+            vertical-align: top; /* Asegura que el contenido se alinee arriba por defecto */
+            font-size: 10pt;
+	    text-align: center;
+        }
+        .data-table th {
+            background-color: #ffffff; /* Color de fondo para los encabezados de tabla */
+            font-weight: 400; /* Los encabezados de tabla suelen ser en negrita */
+            color: #000000;
+        }
+
+        /* Pie de página y datos de contacto */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 10pt;
+            color: #000000;
+        }
+        .signature {
+            margin-top: 40px; /* Ajustado */
+            margin-bottom: 20px; /* Ajustado */
+            text-align: center;
+            font-size: 11pt;
+            font-weight: 400;
+	}
+	.signature p {
+   	    line-height: 0; /* Esto controlará el espacio entre líneas */
+   	    margin: 0; /* Opcional: Eliminar márgenes por defecto para un control total */
+    	    padding: 0; /* Opcional: Eliminar padding por defecto */
+	}
+        .signature .gerente_general {
+            margin-top: 2cm;
+            margin-bottom: 20px;
+            font-size: 11pt;
+            color: #000000;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 50px; /* Ajustado */
+            font-size: 8pt;
+            color: #000000;
+        }
+        .contact-info p {
+            margin: 2px 0;
+        }
+
+        /* Reglas CSS para impresión/PDF (específicas para WeasyPrint o similar) */
+        @page {
+            size: A4;
+            margin: 2.5cm; /* Márgenes por defecto de la página, se ajusta con el padding del container */
+        }
+        /* Asegura que los elementos no se rompan a la mitad de una página si es posible */
+        .list-section, .signature, .footer, .body-content {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="C:\Users\GregcelisH\Documents\Jose\Proyecto L3\Plantillas\Logo.jpeg" alt="Logo de la Empresa" class="logo-header">
+
+        <div class="header">
+            <p><strong>Servicios de Atención Portuaria 2022, CA</strong></p>
+            <p><strong>Sede Principal: Urbanización Safari Carabobo Parcela V-225, Tocuyito, Edo Carabobo</strong></p>
+            <p><strong>correo: serviciosdeatencionportuaria@gmail.com</strong></p>
+        </div>
+
+        <div class="date-recipient">
+            <p class="right-align">Puerto Cabello, {{ fecha_oficio }}</p>
+	    <p>Señores</p>
+            <p><strong>BOLIVARIANA DE PUERTOS, SA.(BOLIPUERTOS)</strong> Puerto Cabello</p>
+            <p>Tcnel Cesar Alcantara</p>
+	    <p><strong>División de Operaciones</strong></p>
+            <p>CF DANNY SALAZAR</p>
+	    <p><strong>División de Protección Portuaria</strong></p>
+            <p>Licdo SERGIO JARAMILLO</p>
+	    <p><strong>Coordinación SROP</strong></p>
+            <p>Abgdo(Esp) GEOVANNY RAMIREZ</p>
+	    <p><strong>División de Seguridad Laboral y Ambiente</strong></p>
+            <p>ING DENNYS SANDOVAL</p>
+        </div>
+
+        <div class="body-content">
+            <p>Tengo el agrado de dirigirme a usted y le hacemos llegar un saludo revolucionario, socialista e imperialista, muy extensivo a su gran equipo de trabajo que realizan una gran labor loable y ejemplar. Nosotros SERVICIOS DE ATENCION PORTUARIA 2022 CA RIF J-50319717-0, registrada bajo el Numero control 32075 BPPCROP-C-10-2024, muy respetuosamente nos dirigimos a usted, ante la oportunidad de solicitar formalmente pase para el INGRESO Y EGRESO a sus instalaciones desde el {{fecha_ingreso}} hasta que finalice operaciones, al personal y los vehiculos para prestar el servicio de 
+        	{%- if servicios_a_realizar %}
+
+            	    	{%- for servicio in servicios_a_realizar %}
+
+              			{%- if loop.last and loop.length > 1 %} y {% elif not loop.first %}, {% endif -%}
+
+                		{{ servicio }}
+
+            	    	{%- endfor -%}
+
+        	{%- else %}
+
+            		[Actividad no especificada]
+
+        	{%- endif %}
+
+        	en atención al buque: BUQUE: {{ nombre_buque }} que a continuacion se mencionan: </p>
+        </div>
+
+        <div class="list-section">
+            <table class="data-table">
+		<thead>
+                    <tr>
+                        <th>NOMBRE</th>
+                        <th>CI</th>
+                        <th>CARGO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for persona in personal %}
+                    <tr>
+                        <td>{{ persona.nombre }}</td>
+                        <td>{{tipo_cedula}}{{ persona.cedula }}</td>
+			<td>{{ cargo}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+		
+        </div>
+
+        <div class="list-section">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>PLACA</th>
+                        <th>MARCA</th>
+                        <th>MODELO</th>
+                        <th>COLOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vehiculo in vehiculos %}
+                    <tr>
+                        <td>{{ vehiculo.placa }}</td>
+                        <td>{{ vehiculo.marca }}</td>
+                        <td>{{ vehiculo.modelo }}</td>
+                        <td>{{ vehiculo.color }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p>NOTA: La empresa se hace responsable por los daños de materiales o personales causados en caso de ser ocasionados por los vehiculos o personal de la empresa.</p>
+	    <p>Agradeciendo antemano todo lo que pueda hacer al respecto me despido, estando a sus gratas órdenes.</p>
+        </div>
+
+        <div class="signature">
+            <p class="gerente_general">CN FRANKLIN ANTONIO MONTAÑEZ BRICEÑO</p>
+            <p>GERENTE GENERAL</p>
+        </div>
+
+        <div class="contact-info">
+            <p>Sucursal: Puerto Cabello, Estado Carabobo, Calle Rondón, Edificio Comercial Rondón, Piso 7, Apartamento 7-B.</p>
+            <p>correo electrónico: serviciosdeatencionportuaria@gmail.com</p>
+            <p>Teléfono 0412-5000681, 0242-3622608</p>
+        </div>
+    </div> </body>
+</html>

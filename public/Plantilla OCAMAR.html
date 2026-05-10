@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficio de Solicitud de Acceso OCAMAR - Adaptado PDF</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 11pt; /* Ajustado para parecerse al PDF */
+            line-height: 1; /* Ajustado para un interlineado legible, similar a un PDF */
+            color: #000000;
+        }
+
+        /* Contenedor principal para centrar el contenido y aplicar márgenes de página */
+        .container {
+            width: 21cm; /* Ancho de una página A4 */
+            min-height: 29.7cm; /* Altura de una página A4 */
+            margin: 0 auto;
+            padding: 1.5cm 2.5cm 2.5cm 3cm;
+            box-sizing: border-box;
+            position: relative; /* ¡CRUCIAL! Permite que los elementos hijos con 'position: absolute' se posicionen en relación a este contenedor. */
+        }
+
+        /* Sección de fecha y destinatario (arriba a la derecha y luego el bloque del destinatario) */
+        .date-recipient {
+            margin-top: 0cm; /* Espacio debajo del logo si no hay texto de encabezado */
+            margin-bottom: 25px; /* Espacio antes del cuerpo del oficio */
+            text-align: left;
+            font-size: 10pt;
+        }
+        .date-recipient p {
+            margin: 0; /* Elimina márgenes predeterminados de párrafos */
+            padding: 0;
+            line-height: 1.2;
+        }
+        .date-recipient .right-align {
+            text-align: right; /* Para la fecha */
+            margin-bottom: 15px; /* Espacio después de la fecha y antes del "Ciudadano" */
+        }
+	.date-recipient .ciudadano {
+	    margin-top: 0;
+	    margin-bottom: 15px;	    	
+	}
+  
+        /* Cuerpo del Oficio */
+        .body-content {
+            margin-top: 0;
+            margin-bottom: 10px; /* Espacio debajo del cuerpo si hay tablas o listas después */
+            text-align: justify;
+            line-height: 1.3; /* Ajustado para el cuerpo */
+        }
+        .body-content p {
+            margin-bottom: 10px; /* Margen entre párrafos del cuerpo */
+            line-height: 1.3;
+        }
+        /* Solo el primer párrafo del cuerpo tendrá sangría, como en el PDF */
+        .body-content p:first-of-type {
+            text-indent: 1.5cm; /* Sangría de primera línea para el primer párrafo */
+            margin-top: 0; /* Asegura que no haya margen superior extra */
+            margin-bottom: 0;
+        }
+	.body-content .segundo{
+	    text-indent: 1.5cm;
+	}
+
+        /* Estilos para listas de personal y vehículos (simulando formato de PDF) */
+        .details-list {
+            margin-top: 0px;
+            margin-bottom: -15px;
+            font-size: 12pt;
+            line-height: 1.5;
+        }
+        .details-list p {
+            margin: 0;
+	    margin-left: 50px;
+            padding: 0;
+            margin-bottom: 3px; /* Espacio entre ítems de lista */
+            font-weight: 400; /* Títulos como BUQUE, IMO, etc. */
+        }
+	.details-list .fecha {
+	    margin-top: 20px;
+	    margin-bottom: 20px;
+	}
+	.personal {
+            margin: 0;
+            padding: 0;
+    	    line-height: 1.5; /* Espacio entre líneas */
+	}	
+	.lista-personal {
+   	    display: inline-block; 
+  	    width: calc(100% - 90px); /* Ajusta este valor */
+    	    vertical-align: top; /* Alinea la parte superior del strong con la línea de "Personal:" */
+    	    margin-left: -70px; 
+   	    padding-left: 70px;  
+	}
+
+	.detalle-personal {
+  	   display: block; /* Hace que cada span se muestre en una nueva línea */
+	}
+	.vehiculos {
+   	   margin: 0;
+    	   padding: 0;
+    	   line-height: 1.5; /* Espacio entre líneas */
+	}
+
+	.lista-vehiculos {
+    	   display: inline-block; 
+    	   width: calc(100% - 90px); 
+    	   vertical-align: top;
+   	   margin-left: -70px; 
+	   padding-left: 70px;  
+	}
+
+	.detalle-vehiculo {
+   	   display: block; 
+	}
+        /* Firma */
+        .signature {
+            margin-top: 40px; /* Espacio entre el contenido final y la firma */
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 12pt;
+        }
+        .signature p: first-of-type {
+            margin: 2; /* Eliminar márgenes por defecto */
+            padding: 0;
+            line-height: 1.2; /* Interlineado ajustado para la firma */
+	}
+	.signature .atentamente{
+	    margin-top: -10px;
+	}
+	.signature .nombre{
+	    margin-top: 70px;
+	    margin-bottom: 0px;
+	    padding: 0;
+
+	}
+	.signature .cargo-firma{
+	    margin: 15px;
+	    padding: 0;	
+	}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="date-recipient">
+            <p class="right-align">PUERTO CABELLO, {{ fecha_oficio }}</p>
+            <p class="ciudadano">Ciudadano</p>
+            <p>CN ALIRIO BASTIDAS</p>
+            <p>GERENTE DE OCAMAR PUERTO CABELLO</p>
+            <p>Presente.</p>
+        </div>
+
+        <div class="body-content">
+            <p>Tengo el agrado de dirigirme a usted y le hacemos llegar un saludo revolucionario, socialista e imperialista, muy extensivo a su gran equipo de trabajo que realizan una gran labor loable y ejemplar. Nosotros SERVICIOS DE ATENCION PORTUARIA 2022 CA RIF J-50319717-0, aprovechamos la oprtunidad de solicitar de sus buenos oficios, la autorización para poder ingresar a sus instalaciones, a fin de dar cumplimiento a la asiganación realizada, por el Instituto Nacional de los Espacios Acuaticos e Insulares (INEA) en comunicación INEA/ADKN/0PE/Nº195  de fecha 05/05/202, para la  
+                {%- if servicios_a_realizar %}
+                    {%- for servicio in servicios_a_realizar %}
+                        {%- if loop.last and loop.length > 1 %} y {% elif not loop.first %}, {% endif -%}
+                        {{ servicio }}
+                    {%- endfor -%}
+                {%- else %}
+                    [Actividad no especificada]
+                {%- endif %}
+                 en Buques, en el muelle de OCAMAR la motonave que a continuación se especifica: el buque, la fecha, el personal y vehículo a ingresar:</p>
+
+            <div class="details-list">
+		<p><br></p>
+                <p>BUQUE:<strong> {{ nombre_buque | upper }}</strong></p>
+                <p>IMO: <strong>{{ imo_buque }}</strong></p>
+                <p>BANDERA: <strong>{{ bandera_buque | upper }}</strong></p>
+
+                <p class="fecha">Fecha de servicio: presumiblemente <strong>{{ fecha_servicio }} Y AL ZARPE</strong></p>
+
+               <p class="personal">Personal: <strong class="lista-personal">{% for persona in personal %}
+   		    <span class="detalle-personal">{{persona.titulo| upper}}{{ persona.nombre | upper }} C.I. V-{{ persona.cedula }}</span>{% endfor %}
+		</strong></p>		
+		<p><br></p>   
+                <p class="vehiculos">Vehículos: <strong class="lista-vehiculos">{% for vehiculo in vehiculos %}
+    		   <span class="detalle-vehiculo">{{ vehiculo.tipo.signature.nombre | upper }} {{ vehiculo.marca | upper }}, Color {{ vehiculo.color | upper }}, Placa {{ vehiculo.placa | upper }}</span>{% endfor %}
+		</strong></p>
+            </div>
+            <p class="segundo">Agradeciendo antemano, todo lo que pueda hacer al respecto para su ingreso a las instalaciones para prestar el servicio ante descrito, me despido de Usted, estando a sus gratas órdenes.</p>
+        </div>
+
+        <div class="signature">
+            <p class="atentamente">ATENTAMENTE</p>
+            <p class="nombre">CN FRANKLIN ANTONIO MONTAÑEZ BRICEÑO</p>
+            <p class="cargo-firma">Presidente y representante legal</p>
+        </div>
+    </div>
+</body>
+</html>

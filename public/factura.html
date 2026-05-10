@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Factura.</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 2cm;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #333;
+        }
+        .container {
+            width: 100%;
+            max-width: 18cm; /* Ancho típico de un documento A4 con márgenes */
+            margin: 0 auto;
+            border: 1px solid #eee;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .header h1 {
+            font-size: 18pt;
+            color: #0056b3;
+            margin-bottom: 5px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .detail-item {
+            padding: 8px;
+            background-color: #f9f9f9;
+            border-left: 3px solid #0056b3;
+        }
+        .detail-item strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #555;
+            font-size: 9pt;
+        }
+        .detail-item span {
+            font-size: 10pt;
+            color: #000;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 8pt;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 8pt;
+            color: white;
+            margin-left: 10px;
+        }
+        .status-badge.pagada { background-color: #28a745; } /* Verde para pagada */
+        .status-badge.pendiente { background-color: #ffc107; } /* Amarillo para pendiente */
+        .status-badge.cancelada { background-color: #dc3545; } /* Rojo para cancelada */
+
+        /* Estilos para impresión (WeasyPrint) */
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            -webkit-print-color-adjust: exact; /* Para asegurar que los colores de fondo se impriman */
+            color-adjust: exact;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Detalle de Factura</h1>
+            <p><strong>SERVIPOR2022C.A</strong></p>
+            <p>Oficina Principal: Urbanización Safari Carabobo Parcela V-225, Tocuyito, Edo Carabobo</p>
+            <p>Contacto: serviciosdeatencionportuaria@gmail.com</p>
+            <p>Teléfono: 0412-5000681, 0242-3622608</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <strong>ID Factura:</strong>
+                <span>{id}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Número de Factura:</strong>
+                <span>{numero}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Cliente:</strong>
+                <span>{cliente_nombre}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Buque:</strong>
+                <span>{buque}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Tipo de Servicio:</strong>
+                <span>{tipo_servicio}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Terminal:</strong>
+                <span>{terminal}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Fecha de Emisión:</strong>
+                <span>{fecha}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Estado:</strong>
+                <span>{estado}</span>
+            </div>
+            <!-- Si tienes más datos en el JSON futuro, puedes añadirlos aquí -->
+        </div>
+
+        <div class="footer">
+            <p>Gracias por su preferencia.</p>
+            <p>Este es un documento generado automáticamente y no requiere firma.</p>
+        </div>
+    </div>
+</body>
+</html>

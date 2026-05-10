@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resumen de Síndromes Cromosómicos Clave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <style>
+/* 1. CONFIGURACIÓN GENERAL */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #e2e8f0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 0;
+  place-items: center;
+}
+
+.slide-container {
+  align-items: center;
+  background-color: #ffffff; /* Fondo blanco limpio */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 40px 60px;
+  position: relative;
+  width: 1280px;
+}
+
+/* 2. TIPOGRAFÍA Y TÍTULOS */
+.slide-container h1, .slide-container h2, .slide-container h3 {
+  font-family: "Merriweather", serif;
+  font-weight: 700;
+  margin: 0;
+  color: #004d40; /* Verde oscuro para títulos */
+}
+
+.slide-title {
+  font-size: 50px;
+  margin-bottom: 20px;
+  text-align: center;
+  width: 100%;
+  color: #004d40;
+}
+
+/* 3. LAYOUT DE 3 COLUMNAS Y 2 COLUMNAS */
+.five-column-layout {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  width: 100%;
+  flex-grow: 1;
+  padding-top: 20px;
+}
+
+.syndrome-card {
+  background-color: #f7f7f7; /* Gris claro para las tarjetas */
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.syndrome-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-align: center;
+  border-bottom: 3px solid #66bb6a; /* Acento verde claro */
+  padding-bottom: 10px;
+  color: #004d40;
+}
+
+.syndrome-card ul {
+  list-style: none; /* Quitamos los puntos de lista */
+  padding: 0;
+  margin: 0;
+}
+
+.syndrome-card li {
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 3px solid #66bb6a; /* Barra vertical como viñeta */
+  color: #333333;
+}
+    </style>
+</head>
+<body>
+
+<div class="slide-container">
+    <h2 class="slide-title">📌 Resumen de Síndromes Cromosómicos Clave</h2>
+    
+    <div class="five-column-layout">
+        
+        <div class="syndrome-card">
+            <h3>Síndrome de Down (T21)</h3>
+            <ul>
+                <li>Copia extra del **cromosoma 21** (Trisomía).</li>
+                <li>Características faciales **distintivas** y únicas.</li>
+                <li>Asociado a **discapacidad intelectual** variable.</li>
+                <li>Común: bajo tono muscular (**hipotonía**).</li>
+                <li>Alto riesgo de **defectos cardíacos** congénitos.</li>
+                <li>Tipos: trisomía, translocación y **mosaicismo**.</li>
+                <li>Manejo: fundamental la **intervención temprana**.</li>
+            </ul>
+        </div>
+
+        <div class="syndrome-card">
+            <h3>Síndrome de Patau (T13)</h3>
+            <ul>
+                <li>Afección muy grave: **copia extra** del **cromosoma 13**.</li>
+                <li>Afecta el desarrollo del cerebro (ej. **holoprosencefalia**).</li>
+                <li>Rasgos comunes: **labio leporino** y paladar hendido.</li>
+                <li>Suele haber **polidactilia** (dedos adicionales).</li>
+                <li>Causa defectos **cardíacos** y renales severos.</li>
+                <li>Pronóstico: **supervivencia muy limitada** (días/semanas).</li>
+                <li>El manejo es generalmente de **cuidado paliativo**.</li>
+            </ul>
+        </div>
+        
+        <div class="syndrome-card">
+            <h3>Síndrome de Edwards (T18)</h3>
+            <ul>
+                <li>Afección muy grave: **copia extra** del cromosoma **18**.</li>
+                <li>Múltiples **defectos congénitos** y bajo peso.</li>
+                <li>**Orejas de implantación baja** y mandíbula pequeña.</li>
+                <li>Manos con **dedos superpuestos** (puños cerrados).</li>
+                <li>**Cardiopatía** congénita y problemas respiratorios.</li>
+                <li>**Pronóstico muy reservado**; baja supervivencia infantil.</li>
+                <li>Aumenta el riesgo con la **edad materna** avanzada.</li>
+            </ul>
+        </div>
+
+        <div class="syndrome-card">
+            <h3>Síndrome de Klinefelter (XXY)</h3>
+            <ul>
+                <li>Hombres: un cromosoma **X** sexual adicional (XXY).</li>
+                <li>Testículos pequeños; baja producción de **testosterona**.</li>
+                <li>**Infertilidad** y poco vello facial/corporal.</li>
+                <li>Crecimiento de tejido mamario (**ginecomastia**).</li>
+                <li>A menudo, estatura más alta que el promedio.</li>
+                <li>Tratamiento: **terapia de reemplazo hormonal**.</li>
+                <li>Suele diagnosticarse en la edad adulta.</li>
+            </ul>
+        </div>
+        
+        <div class="syndrome-card">
+            <h3>Síndrome de Turner (XO)</h3>
+            <ul>
+                <li>Mujeres: Falta total o parcial de un **cromosoma X**.</li>
+                <li>**Baja estatura** y cuello ancho o palmeado.</li>
+                <li>**Insuficiencia ovárica** (infertilidad).</li>
+                <li>Falta de desarrollo sexual en la **pubertad**.</li>
+                <li>Riesgo de defectos **cardíacos** (aorta) y renales.</li>
+                <li>Tratamiento: hormona de crecimiento y **estrógeno**.</li>
+                <li>Inteligencia normal, pero con riesgo de dificultades de aprendizaje.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

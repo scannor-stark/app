@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Agregar - SERVIPOR2022C.A</title>
+<link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<style>
+  /* Variables CSS del tema oscuro/profesional - COPIADO DE servicios.html */
+  :root {
+    --color-sidebar-bg: #2c3e50; /* Azul medianoche oscuro */
+    --color-link-text: #ecf0f1; /* Blanco muy claro */
+    --color-link-hover-bg: #34495e; /* Un gris azulado más oscuro para hover */
+    --color-link-hover-text: #ffffff; /* Blanco puro para texto en hover */
+    --color-accent-blue: #3498db; /* Azul vibrante para acentos */
+    --color-accent-green: #1abc9c; /* Verde esmeralda para acentos alternativos */
+    --color-logout-button: #c0392b; /* Rojo ladrillo para cerrar sesión */
+    --color-logout-button-hover: #e74c3c; /* Rojo brillante para hover */
+    --color-main-content-bg: rgba(44, 62, 80, 0.8); /* Fondo semi-transparente del contenido */
+    --color-text-light: #e0e0e0; /* Texto claro general */
+    --dynamic-background-image: url("static/images/fondo.jpg"); /* Asegúrate que esta ruta sea correcta */
+
+    /* Colores específicos para el formulario y botones */
+    --form-box-bg: var(--color-main-content-bg); /* Fondo del formulario */
+    --form-input-bg: #34495e; /* Fondo de inputs/selects */
+    --form-input-text: var(--color-text-light); /* Color del texto en inputs/selects */
+    --form-input-border: var(--color-accent-blue); /* Borde de inputs/selects */
+    --form-button-bg: var(--color-accent-green); /* Fondo botón "Agregar" */
+    --form-button-text: var(--color-link-hover-text);
+    --form-button-hover-bg: #159b8a;
+    --success-message-color: var(--color-accent-green); /* Color para mensajes de éxito */
+  }
+
+  /* Estilos Generales y Fondo - COPIADO DE servicios.html */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body, html {
+    height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+      var(--dynamic-background-image) no-repeat center center fixed;
+    background-size: cover;
+    color: var(--color-text-light);
+    overflow-x: hidden;
+  }
+
+  /* Contenedor Principal - AJUSTADO PARA agregar_formulario.html */
+  .container {
+    max-width: 950px; /* Ancho similar al de servicios.html */
+    margin: 20px auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background-color: var(--color-main-content-bg);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    min-height: calc(100vh - 40px);
+  }
+
+  /* Encabezado H1, H2 - COPIADO DE servicios.html */
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 2.5px;
+    text-shadow: 0 0 15px rgba(52, 152, 219, 0.8);
+    color: var(--color-accent-blue);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: var(--color-accent-green);
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--color-accent-green);
+    padding-bottom: 10px;
+    user-select: none;
+  }
+
+  /* Acciones de Cabecera (Botones Volver) - COPIADO Y ADAPTADO */
+  .header-actions {
+    display: flex;
+    justify-content: flex-start; /* Alinea el botón a la izquierda si solo hay uno */
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .btn-base {
+    border: none;
+    border-radius: 35px;
+    padding: 16px 32px;
+    font-size: 1.15rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    flex-shrink: 0;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-base:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-accent-blue),
+      0 0 10px var(--color-accent-blue);
+  }
+
+  /* Botón Volver al Menú - COPIADO DE servicios.html */
+  .back-to-menu-btn {
+    background: var(--color-link-hover-bg);
+    color: var(--color-link-text);
+    border: 2px solid var(--color-accent-blue);
+  }
+
+  .back-to-menu-btn:hover {
+    background: var(--color-accent-blue);
+    color: var(--color-link-hover-text);
+    border-color: var(--color-accent-blue);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Form Box - ADAPTADO */
+  .form-box {
+    background: var(--form-box-bg); /* Usa la nueva variable */
+    border-radius: 15px; /* Más redondeado */
+    box-shadow: 0 0 20px 2px rgba(52, 152, 219, 0.6); /* Sombra similar a servicios.html */
+    padding: 25px; /* Más padding */
+    margin-top: 10px;
+    animation: popIn 0.6s;
+    border: 2px solid var(--form-input-border); /* Borde similar a modales de servicios.html */
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    80% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  label {
+    color: var(--color-text-light); /* Usa la variable de texto claro */
+    font-size: 1rem;
+    margin-bottom: 2px;
+    display: block;
+    margin-top: 10px;
+    font-weight: 600; /* Más negrita */
+  }
+
+  input, select, textarea {
+    padding: 10px 12px; /* Más padding */
+    border-radius: 8px; /* Más redondeado */
+    border: 1px solid var(--form-input-border); /* Borde y color de servicios.html */
+    font-size: 1.05rem; /* Fuente más grande */
+    margin-bottom: 10px; /* Más margen */
+    width: 100%;
+    background: var(--form-input-bg); /* Usa la nueva variable */
+    color: var(--form-input-text); /* Usa la nueva variable */
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-accent-green); /* Resaltado verde como en servicios.html */
+    box-shadow: 0 0 8px rgba(26, 188, 156, 0.6);
+  }
+  
+  textarea {
+    resize: vertical; /* Permite redimensionar verticalmente */
+    min-height: 60px; /* Altura mínima para textareas */
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px; /* Más espacio entre botones */
+    margin-top: 25px; /* Más margen superior */
+  }
+
+  .form-actions button {
+    padding: 12px 25px; /* Más padding */
+    font-size: 1.05rem; /* Fuente más grande */
+    border-radius: 30px; /* Muy redondeado */
+    border: none;
+    background: var(--form-button-bg); /* Usa nueva variable */
+    color: var(--form-button-text); /* Usa nueva variable */
+    font-weight: 700; /* Más negrita */
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transición suave */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+    display: inline-flex; /* Para alinear con ícono si se añade */
+    align-items: center;
+    gap: 8px;
+  }
+  .form-actions button:hover {
+    background: var(--form-button-hover-bg); /* Nuevo hover */
+    transform: translateY(-3px); /* Efecto 3D al pasar el ratón */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Sombra más grande al pasar el ratón */
+  }
+
+  .hidden { display: none; }
+  .file-label { margin-top: 10px; }
+  /* Ajustar estilos de input file para que coincidan con el tema */
+  .file-input {
+      background: var(--form-input-bg);
+      color: var(--form-input-text);
+      border: 1px solid var(--form-input-border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      cursor: pointer;
+  }
+  .file-input::file-selector-button {
+      background: var(--color-accent-blue);
+      color: var(--color-link-hover-text);
+      border: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin-right: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+  }
+  .file-input::file-selector-button:hover {
+      background: #2a7bb6;
+  }
+
+  .success-msg {
+    color: var(--success-message-color); /* Usa la nueva variable */
+    text-align: center;
+    margin-top: 15px; /* Un poco más de margen */
+    font-weight: bold;
+    font-size: 1.1rem; /* Un poco más grande */
+    animation: fadeIn 0.7s;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* Media Queries - COPIADO DE servicios.html y adaptado */
+  @media (max-width: 768px) {
+    .container {
+      padding: 20px;
+      gap: 20px;
+    }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.5rem; }
+    .header-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+    }
+    .btn-base {
+      width: 100%;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+    }
+    .form-box {
+      padding: 20px;
+    }
+    label {
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      padding: 8px 10px;
+      font-size: 0.95rem;
+    }
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .form-actions button {
+        width: 100%;
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Agregar entidad">
+    <h1>SERVIPOR2022C.A</h1>
+
+    <div class="header-actions">
+      <button class="btn-base back-to-menu-btn" onclick="location.href='menu.html'">
+        <i class="fas fa-arrow-left"></i> Volver al Menú
+      </button>
+    </div>
+
+    <h2>Agregar</h2>
+    <div class="form-box">
+      <form id="mainForm" enctype="multipart/form-data">
+        <label for="tipoAgregar">¿Qué desea agregar?</label>
+        <select id="tipoAgregar" name="tipoAgregar" required>
+          <option value="">Seleccione una opción</option>
+          <option value="trabajador">Trabajador</option>
+          <option value="naviera">Naviera</option>
+          <option value="servicio">Servicio</option>
+          <option value="vehiculo">Vehículo</option>
+        </select>
+        <div id="formFields"></div>
+        <div class="form-actions">
+          <button type="submit">Agregar</button>
+        </div>
+      </form>
+      <div id="successMsg" class="success-msg hidden">¡Agregado correctamente!</div>
+    </div>
+  </div>
+<script src="{{ url_for('static', filename='js/agregar_formulario.js') }}"></script>
+</body>
+</html>

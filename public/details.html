@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Detalle de Factura - SERVIPOR2022C.A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap');
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Open Sans', sans-serif;
+    background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+  }
+  .container {
+    max-width: 350px;
+    height: 100vh;
+    padding: 20px;
+    margin: 0 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: #f0c14b;
+    text-align: center;
+    font-size: 1.8rem;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+  }
+  .details-section {
+    background: rgba(0,0,0,0.55);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+    flex-grow: 1;
+  }
+  .detail-row {
+    margin-bottom: 12px;
+  }
+  .detail-label {
+    font-weight: 700;
+    color: #f0c14b;
+  }
+  ul.detail-list {
+    margin-top: 6px;
+    padding-left: 20px;
+  }
+  ul.detail-list li {
+    margin-bottom: 4px;
+  }
+  button.action-button {
+    background: #f0c14b;
+    color: #222;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+  button.action-button:hover {
+    background-color: #d5ac2b;
+  }
+  button.back-button {
+    background: transparent;
+    border: 1.5px solid #f0c14b;
+    color: #f0c14b;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  button.back-button:hover {
+    background-color: #f0c14b33;
+  }
+  @media (max-height: 600px) {
+    .container {
+      height: 100vh;
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Detalle de factura">
+    <button class="back-button" id="btnBack" aria-label="Volver a la lista de facturas">← Volver</button>
+    <h1>Detalle de Factura</h1>
+    <div class="details-section" id="detailsSection" tabindex="0" aria-live="polite" aria-atomic="true">
+      <!-- Details will be inserted here -->
+    </div>
+    <button id="btnCancel" class="action-button" style="display:none;">Comprobar Factura</button>
+  </div>
+
+<script>
+  // Sample data same as in index.html
+  const invoices = [
+    {
+      id: "inv001",
+      service: "Amarre del Buque",
+      company: "Naviera Mar Azul S.A.",
+      vessel: "MV Oceanic Star",
+      port: "Puerto de Veracruz",
+      cost: 150,
+      serviceDate: "2024-04-10",
+      departureDate: "",
+      workers: ["Juan Pérez", "María López"],
+      vehicles: ["Camión 12", "Grúa 7"],
+      status: "pending"
+    },
+    {
+      id: "inv002",
+      service: "Inspección del Agua de Lastre",
+      company: "Compañía Portuaria López",
+      vessel: "SS Polar Voyager",
+      port: "Puerto de Altamira",
+      cost: 90,
+      serviceDate: "2024-04-12",
+      departureDate: "",
+      workers: ["Carlos Mendoza"],
+      vehicles: ["Vehículo 3"],
+      status: "pending"
+    },
+    {
+      id: "inv003",
+      service: "Recolección de Desechos Sólidos",
+      company: "Logística Portuaria Integral",
+      vessel: "MV Harbor Breeze",
+      port: "Puerto de Manzanillo",
+      cost: 120,
+      serviceDate: "2024-04-15",
+      departureDate: "",
+      workers: ["Lucía Gómez", "Pedro Ruiz"],
+      vehicles: ["Camión 5"],
+      status: "pending"
+    },
+    {
+      id: "inv004",
+      service: "Amarre del Buque",
+      company: "Terminales Portuarios SA",
+      vessel: "MV Pacific Star",
+      port: "Puerto de Lázaro Cárdenas",
+      cost: 150,
+      serviceDate: "2024-03-20",
+      departureDate: "2024-03-22",
+      workers: ["Ana Torres"],
+      vehicles: ["Grúa 9"],
+      status: "canceled",
+      transactionNumber: "TX123456789",
+      receiptImage: ""
+    },
+    {
+      id: "inv005",
+      service: "Inspección del Agua de Lastre",
+      company: "Exportadora del Sur",
+      vessel: "SS Atlantic Pearl",
+      port: "Puerto de Ensenada",
+      cost: 90,
+      serviceDate: "2024-03-18",
+      departureDate: "",
+      workers: ["Miguel Hernández"],
+      vehicles: ["Vehículo 1"],
+      status: "canceled",
+      transactionNumber: "TX987654321",
+      receiptImage: ""
+    }
+  ];
+
+  // Load from localStorage if available
+  function loadInvoices() {
+    const data = localStorage.getItem('servipor_invoices');
+    if (data) {
+      let loaded = JSON.parse(data);
+      // Merge data by id
+      loaded.forEach(ldInv => {
+        let inv = invoices.find(i => i.id === ldInv.id);
+        if (inv) {
+          Object.assign(inv, ldInv);
+        }
+      });
+    }
+  }
+  loadInvoices();
+
+  // Helper to get query param by name
+  function getQueryParam(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+  }
+
+  // Render detail info for invoice object
+  function renderInvoiceDetail(inv) {
+    const container = document.getElementById('detailsSection');
+    container.innerHTML = ''; // clear
+
+    function createRow(label, value) {
+      const div = document.createElement('div');
+      div.className = 'detail-row';
+      div.innerHTML = `<span class="detail-label">${label}:</span> ${value}`;
+      return div;
+    }
+
+    container.appendChild(createRow('Servicio', inv.service));
+    container.appendChild(createRow('Empresa', inv.company));
+    container.appendChild(createRow('Buque', inv.vessel));
+    container.appendChild(createRow('Puerto', inv.port));
+    container.appendChild(createRow('Costo', `$${inv.cost} USD`));
+    container.appendChild(createRow('Fecha del Servicio', inv.serviceDate));
+
+    if (inv.service === "Amarre del Buque") {
+      container.appendChild(createRow('Fecha de Zarpe', inv.departureDate ? inv.departureDate : 'Pendiente'));
+    }
+
+    // Workers list
+    const workersDiv = document.createElement('div');
+    workersDiv.className = 'detail-row';
+    workersDiv.innerHTML = `<span class="detail-label">Trabajadores:</span>`;
+    const ulWorkers = document.createElement('ul');
+    ulWorkers.className = 'detail-list';
+    inv.workers.forEach(w => {
+      const li = document.createElement('li');
+      li.textContent = w;
+      ulWorkers.appendChild(li);
+    });
+    workersDiv.appendChild(ulWorkers);
+    container.appendChild(workersDiv);
+
+    // Vehicles list
+    const vehiclesDiv = document.createElement('div');
+    vehiclesDiv.className = 'detail-row';
+    vehiclesDiv.innerHTML = `<span class="detail-label">Vehículos:</span>`;
+    const ulVehicles = document.createElement('ul');
+    ulVehicles.className = 'detail-list';
+    inv.vehicles.forEach(v => {
+      const li = document.createElement('li');
+      li.textContent = v;
+      ulVehicles.appendChild(li);
+    });
+    vehiclesDiv.appendChild(ulVehicles);
+    container.appendChild(vehiclesDiv);
+
+    // If canceled, show transaction number and receipt image if any
+    if (inv.status === 'canceled') {
+      if (inv.transactionNumber) {
+        container.appendChild(createRow('Número de Transacción', inv.transactionNumber));
+      }
+      if (inv.receiptImage) {
+        const imgDiv = document.createElement('div');
+        imgDiv.className = 'detail-row';
+        const img = document.createElement('img');
+        img.src = inv.receiptImage;
+        img.alt = 'Comprobante de transacción';
+        img.style.maxWidth = "100%";
+        img.style.borderRadius = "8px";
+        img.style.marginTop = "10px";
+        imgDiv.appendChild(img);
+        container.appendChild(imgDiv);
+      }
+    }
+  }
+
+  // Manejador del botón de volver
+  document.getElementById('btnBack').addEventListener('click', () => {
+    window.location.href = 'facturas.html';
+  });
+
+  // Manejador del botón "Comprobar" - solo si está pendiente
+  const btnCancel = document.getElementById('btnCancel');
+
+  // Al cargar la página
+  window.addEventListener('DOMContentLoaded', () => {
+    const id = getQueryParam('id');
+    if (!id) {
+      alert('No se especificó una factura válida.');
+      window.location.href = 'login.html';
+      return;
+    }
+    const invoice = invoices.find(inv => inv.id === id);
+    if (!invoice) {
+      alert('Factura no encontrada.');
+      window.location.href = 'index.html';
+      return;
+    }
+    renderInvoiceDetail(invoice);
+
+    if (invoice.status === 'pending') {
+      btnCancel.style.display = 'block';
+      btnCancel.addEventListener('click', () => {
+        window.location.href = `cancel.html?id=${invoice.id}`;
+      });
+    }
+  });
+</script>
+</body>
+</html>

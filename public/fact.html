@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprobante de Crédito Fiscal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .invoice-container {
+            width: 210mm; /* Ancho de la imagen, cercano a A4 */
+            min-height: 290mm; /* Alto de la imagen */
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 12mm 15mm; /* Márgenes internos simulados de la imagen */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px; /* Espacio antes de los números de factura */
+        }
+
+        .logo-section {
+            flex: 0 0 75px; /* Ancho fijo para el logo */
+            margin-right: 15px;
+            text-align: center;
+            font-size: 0.6em;
+            line-height: 1.1;
+            color: #555;
+        }
+
+        .logo-section img {
+            max-width: 70px;
+            height: auto;
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+        }
+
+        .company-main-info {
+            flex-grow: 1;
+            text-align: center;
+            line-height: 1.1;
+            padding-right: 10px; /* Para que no se pegue a la dirección */
+        }
+
+        .company-main-info .main-title {
+            font-size: 1.25em; /* Tamaño de fuente exacto de la imagen */
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .company-main-info .rif {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .company-address-info {
+            font-size: 0.7em;
+            line-height: 1.2;
+            text-align: right;
+            width: 160px; /* Ancho para el bloque de dirección */
+            color: #555;
+            flex-shrink: 0; /* No permite que se encoja */
+        }
+
+        /* --- INVOICE NUMBERS SECTION --- */
+        .invoice-numbers-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch; /* Estira los hijos para la misma altura */
+            margin-bottom: 15px;
+            border: 1px solid #000;
+            background-color: #e0e0e0; /* Fondo gris como en la imagen */
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .invoice-numbers-section > div {
+            padding: 5px;
+            flex: 1;
+            display: flex; /* Usar flex para alinear el texto dentro de la celda */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .invoice-numbers-section .factura-box {
+            border-right: 1px solid #000;
+        }
+
+        .invoice-numbers-section .control-box {
+            border-left: 1px solid #000;
+        }
+
+        .invoice-numbers-section .factura-no,
+        .invoice-numbers-section .control-no {
+            font-size: 1.25em; /* Tamaño grande para los números */
+            color: #000;
+        }
+        .invoice-numbers-section .factura-legend {
+            font-size: 0.7em;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
+        /* --- CLIENT INFO SECTION --- */
+        .client-info-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr; /* Columna izquierda más ancha, derecha más estrecha */
+            gap: 1px; /* Espacio mínimo para los bordes */
+            border: 1px solid #000; /* Borde principal */
+            margin-bottom: 15px;
+            font-size: 0.85em;
+        }
+
+        .client-info-field {
+            border: 1px solid #000; /* Borde para cada celda */
+            margin: -1px; /* Solapa los bordes para que parezcan una sola línea */
+            padding: 5px 8px; /* Padding interno */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .client-info-field.header-field {
+            background-color: #e0e0e0; /* Fondo gris para los encabezados */
+            font-weight: bold;
+            text-align: center;
+            padding: 3px 8px;
+        }
+
+        .client-info-field label {
+            font-weight: bold;
+            margin-bottom: 2px;
+            color: #333;
+        }
+        .client-info-field .field-value {
+            min-height: 1.1em; /* Altura mínima para la línea de valor */
+            color: #222;
+        }
+
+        /* Specific grid area assignments for complex layout */
+        .client-info-grid .name-row { grid-column: 1 / 2; }
+        .client-info-grid .address-row { grid-column: 1 / 2; }
+        .client-info-grid .rif-row { grid-column: 1 / 2; }
+
+        .client-info-grid .date-loc-header { grid-column: 2 / 3; grid-row: 1 / 2; }
+        .client-info-grid .date-loc-value { grid-column: 2 / 3; grid-row: 2 / 3; }
+        .client-info-grid .payment-cond-header { grid-column: 2 / 3; grid-row: 3 / 4; }
+        .client-info-grid .payment-cond-value { grid-column: 2 / 3; grid-row: 4 / 5; }
+
+        .client-info-grid .tel-row { grid-column: 1 / 2; }
+        .client-info-grid .delivery-row { grid-column: 1 / 2; }
+        .client-info-grid .purchase-row { grid-column: 1 / 2; }
+        .client-info-grid .payment-method-row { grid-column: 2 / 3; grid-row: 5 / 8; } /* Abarca más filas */
+
+
+        /* Second section of client info (Cant, Desc, P.Unitario, Total) */
+        .second-client-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+            gap: 1px;
+            border: 1px solid #000;
+            margin-bottom: 15px;
+            font-size: 0.85em;
+        }
+        .second-client-info-grid .field-col {
+            border: 1px solid #000;
+            margin: -1px;
+            padding: 5px 8px;
+            text-align: center;
+        }
+        .second-client-info-grid .field-col.header-field {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            padding: 3px 8px;
+        }
+        .second-client-info-grid .field-col.header-field span {
+            display: block; /* Para que el texto "No" esté en su propia línea */
+        }
+        .second-client-info-grid .field-col.header-field.align-left {
+            text-align: left;
+        }
+
+
+        /* --- ITEMS TABLE SECTION --- */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8em; /* Ajuste de fuente para el contenido de la tabla */
+            margin-bottom: 20px; /* Espacio antes del disclaimer */
+        }
+
+        .items-table th, .items-table td {
+            border: 1px solid #000;
+            padding: 6px 5px;
+            text-align: center;
+            vertical-align: top;
+            height: 25px; /* Altura de fila mínima */
+        }
+
+        .items-table th {
+            background-color: #e0e0e0; /* Fondo igual que otros headers */
+            font-weight: bold;
+        }
+
+        .items-table .cant-col { width: 10%; }
+        .items-table .desc-col { width: 50%; text-align: left; }
+        .items-table .punit-col { width: 20%; }
+        .items-table .totalbs-col { width: 20%; }
+
+        /* Simular las líneas en blanco en la tabla */
+        .items-table tbody tr {
+            height: 20px; /* Un poco menos de altura para más filas */
+        }
+        .items-table tbody tr.blank-row {
+            height: 20px; /* Altura para las filas vacías */
+        }
+        .items-table tbody tr.large-blank-row {
+            height: 80px; /* Altura para la fila más grande en el medio */
+        }
+
+        /* --- DISCLAIMER --- */
+        .disclaimer {
+            font-size: 0.75em;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            text-align: left; /* Alineado a la izquierda como en la imagen */
+            color: #555;
+        }
+
+        /* --- TOTALS SECTION --- */
+        .totals-section-container {
+            display: flex;
+            justify-content: flex-end; /* Alinea la tabla de totales a la derecha */
+            margin-bottom: 20px;
+        }
+
+        .totals-table {
+            width: 250px; /* Ancho fijo como en la imagen */
+            border-collapse: collapse;
+            font-size: 0.85em;
+        }
+
+        .totals-table td {
+            border: 1px solid #000;
+            padding: 5px 10px;
+        }
+
+        .totals-table .label {
+            width: 60%;
+            text-align: right;
+            font-weight: bold;
+            background-color: #e0e0e0; /* Fondo gris para los labels */
+        }
+
+        .totals-table .value {
+            width: 40%;
+            text-align: right;
+            background-color: #f9f9f9; /* Fondo blanco-grisáceo para valores */
+        }
+
+        /* --- FOOTER SECTION --- */
+        .footer {
+            font-size: 0.65em;
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.25;
+            color: #666;
+        }
+
+        .footer .signature-line {
+            border-top: 1px solid #000;
+            width: 180px;
+            margin: 0 auto 5px auto;
+            padding-top: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .footer .impresora-info {
+            margin-top: 10px;
+            line-height: 1.3;
+        }
+
+        /* --- DB FIELD STYLE --- */
+        .db-field {
+            color: #0056b3; /* Azul para resaltar los campos de DB */
+            font-weight: bold;
+            background-color: rgba(0, 86, 179, 0.07); /* Sutil fondo */
+            padding: 1px 3px;
+            border-radius: 2px;
+            font-style: normal; /* Asegurar que no sea cursiva */
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <div class="logo-section">
+                <img src="https://via.placeholder.com/70x70?text=LOGO" alt="Logo de la Empresa">
+                <p>República Bolivariana de Venezuela</p>
+                <p>Ministerio del Poder Popular para el Transporte</p>
+                <p>Instituto Nacional de los Espacios Acuáticos</p>
+            </div>
+            <div class="company-main-info">
+                <div class="main-title">SERVICIOS DE ATENCIÓN</div>
+                <div class="main-title">PORTUARIA 2022, C.A.</div>
+                <div class="rif">RIF: J-50319717-0</div>
+            </div>
+            <div class="company-address-info">
+                Calle Principal, Local N° S/N,<br>
+                Urb. Rafael Carabobo, Edificio 1235,<br>
+                Tocuyito - Valencia - Edo. Carabobo<br>
+                **SUCURSALES**<br>
+                Calle Rondón, Edif. Rondón, Piso 7, Apto. 7-B<br>
+                Municipio Pto. Cabello - Edo. Carabobo<br>
+                Cels.: 0414-200.06.31 / 0412-240.5392
+            </div>
+        </div>
+
+        <div class="invoice-numbers-section">
+            <div class="factura-box">
+                FACTURA Nº <span class="db-field">[Nro_factura]</span>
+                <div class="factura-no">000070</div>
+                <div class="factura-legend">000001 hasta 000100</div>
+            </div>
+            <div class="control-box">
+                Nº De CONTROL<span class="db-field">[Nro_factura]</span>
+                <div class="control-no">000070</div>
+            </div>
+        </div>
+
+        <div class="client-info-grid">
+            <div class="client-info-field name-row">
+                <label>Nombre o Razón Social:</label>
+                <div class="field-value">[Nombre del Cliente/Empresa]</div>
+            </div>
+            <div class="client-info-field header-field date-loc-header">
+                Lugar y Fecha de Emisión
+            </div>
+
+            <div class="client-info-field address-row">
+                <label>Dirección Fiscal:</label>
+                <div class="field-value">[Dirección Fiscal del Cliente]</div>
+            </div>
+            <div class="client-info-field date-loc-value">
+                <div class="field-value">Puerto Cabello, <span class="db-field">[fecha_emision]</span></div>
+            </div>
+
+            <div class="client-info-field rif-row">
+                <label>RIF:</label>
+                <div class="field-value">[RIF del Cliente]</div>
+            </div>
+            <div class="client-info-field header-field payment-cond-header">
+                CONDICIONES DE PAGO
+            </div>
+
+            <div class="client-info-field tel-row">
+                <label>Teléfonos:</label>
+                <div class="field-value">[Teléfono del Cliente]</div>
+            </div>
+            <div class="client-info-field payment-cond-value">
+                <div class="field-value">[Condiciones de Pago]</div>
+            </div>
+
+            <div class="client-info-field delivery-row">
+                <label>Orden de Entrega:</label>
+                <div class="field-value">[Orden de Entrega]</div>
+            </div>
+            <div class="client-info-field" style="border: none; background-color: transparent;"></div>
+
+            <div class="client-info-field purchase-row">
+                <label>Orden de Compra:</label>
+                <div class="field-value">[Orden de Compra]</div>
+            </div>
+            <div class="client-info-field" style="border: none; background-color: transparent;"></div>
+
+            <div class="client-info-field payment-method-row" style="grid-column: 1 / 2;">
+                <label>Forma de Pago:</label>
+                <div class="field-value">[Forma de Pago]</div>
+            </div>
+             <div class="client-info-field" style="border: none; background-color: transparent;"></div>
+        </div>
+
+        <div class="second-client-info-grid">
+            <div class="field-col header-field">Cant.</div>
+            <div class="field-col header-field align-left">Descripción</div>
+            <div class="field-col header-field">P. Unitario</div>
+            <div class="field-col header-field">Total Bs.</div>
+
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+            <div class="field-col"><span>No</span></div>
+        </div>
+
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th class="cant-col">Cant.</th>
+                    <th class="desc-col">Descripción</th>
+                    <th class="punit-col">P. Unitario</th>
+                    <th class="totalbs-col">Total Bs.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Servicio de Remolque de Buque (ID Transacción: <span class="db-field">[Transaccion_servicio_id]</span>)</td>
+                    <td>1.000,00</td>
+                    <td>1.000,00</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Uso de Muelle (ID Transacción: <span class="db-field">[Transaccion_servicio_id]</span>)</td>
+                    <td>500,00</td>
+                    <td>1.000,00</td>
+                </tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="blank-row"><td></td><td></td><td></td><td></td></tr>
+                <tr class="large-blank-row"><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+
+        <div class="disclaimer">
+            Esta Factura va sin Tachadura ni Enmendadura
+        </div>
+
+        <div class="totals-section-container">
+            <table class="totals-table">
+                <tr>
+                    <td class="label">AJUSTE Bs.</td>
+                    <td class="value">[0,00]</td>
+                </tr>
+                <tr>
+                    <td class="label">OTROS Bs.</td>
+                    <td class="value">[0,00]</td>
+                </tr>
+                <tr>
+                    <td class="label">EXENTO Bs.</td>
+                    <td class="value">[Valor Exento]</td>
+                </tr>
+                <tr>
+                    <td class="label">TOTAL MONTO BASE IMPONIBLE Bs.</td>
+                    <td class="value">[Base Imponible Total]</td>
+                </tr>
+                <tr>
+                    <td class="label">IVA: (<span class="db-field">[tasa]</span>%) Bs.</td>
+                    <td class="value">[Valor IVA]</td>
+                </tr>
+                <tr>
+                    <td class="label">TOTAL A PAGAR Bs.</td>
+                    <td class="value">[TOTAL FINAL]</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            <div class="signature-line">Firma Autorizada</div>
+            <div class="impresora-info">
+                IMPRESORA QUISQUEYA S.A.- Av. Urdaneta 4A-22 - Telefax : 0242-3623945 - RIF: J - 30795872-3 - Pto. Cabello - Edo. Carabobo<br>
+                NRC. PROVIDENCIA: SENIAT N°03230 de Fecha: 27/02/2009 - Nº. CONTROL desde el Nº 0000001 hasta el Nº 0030000 FECHA: 03-01-2024 REGION CENTRAL,<br>
+                ORIGINAL - CLIENTE
+            </div>
+        </div>
+
+        </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+version: '3.8'
+
+networks:
+  servipor-net:
+    driver: bridge
+
+services:
+  db_servipor:
+    image: mysql:5.7
+    container_name: servipor_db_container
+    restart: always
+    volumes:
+      # Carpeta donde se guardarán los datos (se creará nueva)
+      - ./data_servipor:/var/lib/mysql
+      # Script SQL de inicialización (asegúrate que tu archivo SQL se llame así en tu carpeta)
+      - ./init_servipor.sql:/docker-entrypoint-initdb.d/init_servipor.sql:ro
+    environment:
+      # NOMBRE EXACTO que coincide con tu Python
+      MYSQL_DATABASE: servipor2022_4_db 
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_PASSWORD: "" 
+    ports:
+      - "3312:3306"
+    networks:
+      - servipor-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  phpmyadmin_servipor:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: servipor_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: db_servipor
+      PMA_USER: root
+      PMA_PASSWORD: ""
+      ALLOW_NO_PASSWORD: "true"
+    ports:
+      - "8089:80"
+    depends_on:
+      - db_servipor
+    networks:
+      - servipor-net
+
+  # node-app-servipor:
+  #   build:
+  #     context: ./node-app
+  #     dockerfile: Dockerfile
+  #   container_name: servipor_node_app
+  #   restart: always
+  #   depends_on:
+  #     - db_servipor
+  #   environment:
+  #     DB_HOST: db_servipor 
+  #     DB_PORT: 3306
+  #     DB_USER: root
+  #     DB_PASSWORD: ""
+  #     # Debe coincidir con el de arriba
+  #     DB_DATABASE: servipor2022_4_db
+  #     PORT: 3000
+  #   ports:
+  #     - "3006:3000"
+  #   volumes:
+  #     - ./node-app:/usr/src/app
+  #     - node_modules_servipor:/usr/src/app/node_modules
+  #   networks:
+  #     - servipor-net
+
+volumes:
+  node_modules_servipor:

@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficio de Solicitud de Acceso VOPAK</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 11pt;
+            line-height: 1.2; /* Ajustado para un interlineado más compacto y legible, similar a un PDF */
+            color: #000000;
+        }
+
+        /* Contenedor principal para centrar el contenido y aplicar márgenes de página */
+	.container {
+   	    width: 21cm; /* Ancho de una página A4 */
+            min-height: 29.7cm; /* Altura de una página A4 */
+            margin: 0 auto;
+            padding: 1.5cm 2.5cm 2.5cm 3cm; /* Márgenes: Top, Right, Bottom, Left */
+            box-sizing: border-box;
+            position: relative; /* ¡CRUCIAL! Permite que los elementos hijos con 'position: absolute' se posicionen en relación a este contenedor. */
+	}
+
+/* Estilos para el logo en el encabezado */
+	.logo-header {
+            position: absolute; /* Posicionamiento absoluto */
+            top: 0.7cm; /* Alineado con el margen superior de la página, ajusta si es necesario */
+            left: 2.5cm; /* Alineado con el margen izquierdo de la página, ajusta si es necesario */
+            width: 65px; /* Tamaño del logo. AJUSTA ESTE VALOR según necesites para que coincida con el PDF */
+            height: auto; /* Mantiene la proporción de la imagen */
+            z-index: 10; /* Asegura que el logo esté por encima de otros elementos si hay solapamiento */
+	}
+
+/* Estilos para el encabezado de la empresa */
+	.header {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 9pt;
+            /* AÑADIDO: Crear espacio para el logo, empujando el texto del encabezado hacia abajo */
+            /* Calcula: altura del logo (ej. 80px) + margen deseado debajo del logo (ej. 10px) = 90px */
+        }
+ 	.header p {
+            margin: 2px 0;
+            color: #000000;
+	}
+	.header strong {
+            font-weight: bold;
+	}
+
+        /* Fecha y destinatario */
+        .date-recipient {
+            margin-top: 50px; /* Ajustado */
+            margin-bottom: 20px; /* Ajustado */
+            text-align: left;
+            font-size: 10pt;
+        }
+        .date-recipient .right-align {
+            text-align: right;
+        }
+        .date-recipient p {
+            margin: 0; /* Elimina los márgenes predeterminados de los párrafos */
+            padding: 0; /* Asegura que no haya padding que agregue espacio */
+            line-height: 1.1; /* Puedes ajustar este valor si necesitas un interlineado muy apretado para esta sección */
+        }
+        .date-recipient p.right-align {
+            margin-bottom: 5px; /* Un pequeño margen solo para este párrafo si lo deseas */
+        }
+
+        /* Cuerpo del Oficio */
+        .body-content {
+            margin-bottom: 0; /* Ajustado a 0, ya que el espacio lo dará la siguiente sección */
+            text-align: justify;
+        }
+        .body-content p {
+            margin-bottom: 8px; /* Ajustado */
+            text-indent: 2cm; /* Ajuste aplicado aquí para la sangría de primera línea */
+        }
+        /* Elimina el margen inferior del ÚLTIMO párrafo en .body-content */
+        .body-content p:last-child {
+            margin-bottom: 0;
+        }
+        .body-content strong {
+            font-weight: bold;
+        }
+
+        /* Listas de Personal y Vehículos */
+        .list-section {
+            margin-top: 0px; /* Este margen controlará el espacio entre el párrafo final del body-content y la lista */
+            margin-bottom: 15px; /* Ajustado */
+        }
+        .list-section h4 { /* Correcto, ya apunta a h4 */
+            font-size: 10pt;
+            margin-bottom: 10px;
+            color: #000000;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 0; /* Elimina el margen superior predeterminado del h4 */
+            font-weight: 400; /* Para que no se vea en negrita, si lo deseas así */
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 5px 8px; /* Ajustado para reducir el padding */
+            text-align: left;
+            vertical-align: top; /* Asegura que el contenido se alinee arriba por defecto */
+            font-size: 10pt;
+        }
+        .data-table th {
+            background-color: #ffffff; /* Color de fondo para los encabezados de tabla */
+            font-weight: 400; /* Los encabezados de tabla suelen ser en negrita */
+            color: #000000;
+        }
+
+        .data-table th.table-main-header {
+            text-align: center; /* Centra el texto "DATOS DE VEHICULOS" */
+            font-weight: 400; /* Mantenlo en negrita para que se destaque */
+            background-color: #ffffff;
+            font-size: 10pt; /* Opcional: un poco más grande */
+            vertical-align: middle; /* Opcional: Centrar verticalmente el texto */
+        }
+
+        .data-table th.table-vertical-header {
+            text-align: center; /* Centra el texto "CHOFER" */
+            vertical-align: middle; /* Centra verticalmente el texto dentro de la celda de doble altura */
+            font-weight: 400; /* Mantenlo en negrita para que coincida con otros th si lo deseas */
+            background-color: #ffffff;
+            font-size: 10pt; /* Mismo tamaño que los otros th de columna */
+        }
+
+        /* Pie de página y datos de contacto */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 10pt;
+            color: #000000;
+        }
+        .signature {
+            margin-top: 30px; /* Ajustado */
+            margin-bottom: 10px; /* Ajustado */
+            text-align: center;
+            font-size: 11pt;
+            font-weight: 400;
+        }
+        
+        .signature .president {
+            margin-top: 1.3cm;
+            margin-bottom: 20px;
+            font-size: 11pt;
+            color: #000000;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 15px; /* Ajustado */
+            font-size: 8pt;
+            color: #000000;
+        }
+        .contact-info p {
+            margin: 2px 0;
+        }
+
+        /* Reglas CSS para impresión/PDF (específicas para WeasyPrint o similar) */
+        @page {
+            size: A4;
+            margin: 2.5cm; /* Márgenes por defecto de la página, se ajusta con el padding del container */
+        }
+        /* Asegura que los elementos no se rompan a la mitad de una página si es posible */
+        .list-section, .signature, .footer, .body-content {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="C:\Users\GregcelisH\Documents\Jose\Proyecto L3\Plantillas\Logo.jpeg" alt="Logo de la Empresa" class="logo-header">
+
+        <div class="header">
+            <p><strong>Servicios de Atención Portuaria 2022, CA</strong></p>
+            <p><strong>Sede Principal: Urbanización Safari Carabobo Parcela V-225, Tocuyito, Edo Carabobo</strong></p>
+            <p><strong>correo: serviciosdeatencionportuaria@gmail.com</strong></p>
+        </div>
+
+        <div class="date-recipient">
+            <p class="right-align">Puerto Cabello, {{ fecha_oficio }}</p>
+            <p>SEÑORES</p>
+            <p>GERENTE VOPAK</p>
+        </div>
+
+        <div class="body-content">
+            <p>Tengo el agrado de dirigirme a usted, en la oportunidad de extenderle un cordial saludo, y aprovechar la oportunidad de informar el personal y vehículos a ingresar a sus instalaciones para realizar la actividad de
+
+        	{%- if servicios_a_realizar %}
+
+            	    	{%- for servicio in servicios_a_realizar %}
+
+              			{%- if loop.last and loop.length > 1 %} y {% elif not loop.first %}, {% endif -%}
+
+                		{{ servicio }}
+
+            	    	{%- endfor -%}
+
+        	{%- else %}
+
+            		[Actividad no especificada]
+
+        	{%- endif %}
+
+        	para el buque {{ nombre_buque }} bandera {{ bandera_buque }}, IMO {{ imo_buque }}. De acuerdo asignación INEA/ADKN/OPE/N {{ numero_asignacion }}, fecha {{ fecha_asignacion }}.</p>
+        </div>
+
+        <div class="list-section">
+            <h4>Lista de personal</h4>
+            <table class="data-table">
+                <tbody>
+                    {% for persona in personal %}
+                    <tr>
+                        <td>{{ persona.nombre }}</td>
+                        <td>{{ persona.apellido }}</td>
+                        <td>{{tipo_cedula}}{{ persona.cedula }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="list-section">
+            <h4>Lista de vehículos</h4>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="table-main-header">DATOS DE VEHICULOS</th>
+                        <th rowspan="2" class="table-vertical-header">CHOFER</th>
+                    </tr>
+                    <tr>
+                        <th>MODELO</th>
+                        <th>AÑO</th>
+                        <th>PLACA</th>
+                        <th>COLOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vehiculo in vehiculos %}
+                    <tr>
+                        <td>{{ vehiculo.modelo }}</td>
+                        <td>{{ vehiculo.año }}</td>
+                        <td>{{ vehiculo.placa }}</td>
+                        <td>{{ vehiculo.color }}</td>
+                        <td>{{ vehiculo.chofer }}<br>{{ vehiculo.cedula_chofer }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="body-content">
+            <p>Agradeciendo antemano, todo lo que pueda hacer al respecto de lo antes descrito, estando a sus gratas órdenes, en los teléfonos 0412-5000681, 0426-5432985 y correo electrónico serviciosdeatencionportuaria@gmail.com.</p>
+        </div>
+
+        <div class="signature">
+            <p>ATENTAMENTE</p>
+            <p class="president">CN FRANKLIN ANTONIO MONTAÑEZ BRICEÑO</p>
+            <p>PRESIDENTE</p>
+        </div>
+
+        <div class="contact-info">
+            <p>Sucursal: Puerto Cabello, Estado Carabobo, Calle Rondón, Edificio Comercial Rondón, Piso 7, Apartamento 7-B.</p>
+            <p>correo electrónico: serviciosdeatencionportuaria@gmail.com</p>
+            <p>Teléfono 0412-5000681, 0242-3622608</p>
+        </div>
+    </div> </body>
+</html>

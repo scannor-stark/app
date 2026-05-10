@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard con Carrusel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+    }
+
+    /* Menú superior */
+    header {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #333;
+      color: white;
+      padding: 16px 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    /* Estilos del carrusel (pertenece al carrusel) */
+    #carrusel-container {
+      position: absolute;
+      top: 80px;
+      left: 24px;
+      width: 220px;
+      height: 130px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      background-color: #fff;
+    }
+
+    .carrusel-slides {
+      display: flex;
+      width: 300%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carrusel-slides img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .carrusel-controls {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .carrusel-controls button {
+      pointer-events: all;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      color: white;
+      padding: 4px 8px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .carrusel-controls button:hover {
+      background: rgba(0,0,0,0.6);
+    }
+
+    /* Contenedor para dashboard */
+    .dashboard {
+      margin-top: 220px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: #555;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 1.25em;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>Siguiendo</div>
+    <div>Amigos</div>
+    <div>Para ti</div>
+  </header>
+
+  <!-- Carrusel encapsulado (pertenece al carrusel) -->
+  <div id="carrusel-container" class="carrusel">
+    <div class="carrusel-slides">
+      <img src="img1.jpg" alt="Imagen 1" />
+      <img src="img2.jpg" alt="Imagen 2" />
+      <img src="img3.jpg" alt="Imagen 3" />
+    </div>
+    <div class="carrusel-controls">
+      <button id="prevBtn">&#10094;</button>
+      <button id="nextBtn">&#10095;</button>
+    </div>
+  </div>
+
+  <main class="dashboard">
+    <div class="card">
+      <h3>Revenue</h3>
+      <p>$34k</p>
+    </div>
+    <div class="card">
+      <h3>Orders</h3>
+      <p>811</p>
+    </div>
+    <div class="card">
+      <h3>Profit</h3>
+      <p>$2.3k</p>
+    </div>
+    <div class="card">
+      <h3>Users Today</h3>
+      <p>234</p>
+    </div>
+  </main>
+
+  <!-- Interactividad JS del carrusel -->
+  <script>
+    const slides = document.querySelector('.carrusel-slides');
+    const totalSlides = slides.children.length;
+    let index = 0;
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      index = (index + 1) % totalSlides;
+      updateSlide();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      index = (index - 1 + totalSlides) % totalSlides;
+      updateSlide();
+    });
+
+    function updateSlide() {
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    setInterval(() => {
+      index = (index + 1) % totalSlides;
+      updateSlide();
+    }, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,764 @@
+/* ------------------------------------------- */
+/* VARIABLES CSS GLOBALES            */
+/* ------------------------------------------- */
+:root {
+  --color-sidebar-bg: #2c3e50;
+  /* Azul medianoche oscuro */
+  --color-link-text: #ecf0f1;
+  /* Blanco muy claro */
+  --color-link-hover-bg: #34495e;
+  /* Un gris azulado más oscuro para hover */
+  --color-link-hover-text: #ffffff;
+  /* Blanco puro para texto en hover */
+  --color-accent-blue: #3498db;
+  /* Azul vibrante para acentos */
+  --color-accent-green: #1abc9c;
+  /* Verde esmeralda para acentos alternativos */
+  --color-logout-button: #c0392b;
+  /* Rojo ladrillo para cerrar sesión */
+  --color-logout-button-hover: #e74c3c;
+  /* Rojo brillante para hover */
+  --color-main-content-bg: rgba(44, 62, 80, 0.8);
+  /* Fondo semi-transparente del contenido */
+  --color-text-light: #e0e0e0;
+  /* Texto claro general */
+  --color-text-dark: #333;
+  /* Texto oscuro para contraste */
+  --navbar-height: 70px;
+  /* Altura de la nueva barra de navegación */
+}
+
+/* ------------------------------------------- */
+/* ESTILOS BASE                */
+/* ------------------------------------------- */
+body,
+html {
+  height: 100%;
+  font-family: "Open Sans", sans-serif;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80")
+      no-repeat center center fixed;
+  background-size: cover;
+  color: var(--color-text-light);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------- */
+/* BARRA LATERAL (SIDEBAR)        */
+/* ------------------------------------------- */
+.sidebar {
+  height: 100vh;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-link-text);
+  padding-top: 60px;
+  /* Espacio para el header de la sidebar */
+  transition: width 0.3s ease, left 0.3s ease, box-shadow 0.3s ease;
+  overflow-x: hidden;
+  z-index: 1000;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-top-right-radius: 0.5rem;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  left: -250px;
+  box-shadow: none;
+}
+
+/* ------------------------------------------- */
+/* BARRA DE NAVEGACIÓN SUPERIOR (MODIFICADO) */
+/* ------------------------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  /* Distribuye los elementos a los extremos */
+  align-items: center;
+  background-color: var(--color-sidebar-bg);
+  height: var(--navbar-height);
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  margin-left: 250px;
+  /* Se ajusta con la sidebar */
+  transition: margin-left 0.3s ease;
+}
+
+.main-wrapper.sidebar-collapsed .navbar {
+  margin-left: 0;
+}
+
+/* ------------------------------------------- */
+/* BOTÓN DE MENÚ (OPENBTN) - MODIFICADO para SVG */
+/* ------------------------------------------- */
+.openbtn {
+  cursor: pointer;
+  background-color: var(--color-accent-blue);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  /* Más compacto para el SVG */
+  display: flex;
+  /* Para centrar el SVG */
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.openbtn:hover {
+  background-color: #2a7bb6;
+  transform: translateY(-2px);
+}
+
+.openbtn svg {
+  width: 24px;
+  /* Tamaño del icono SVG */
+  height: 24px;
+  fill: white;
+  /* Color de la flecha */
+  transition: transform 0.3s ease;
+  /* Transición para la rotación */
+}
+
+/* Clase para rotar la flecha cuando la sidebar está abierta (NO colapsada) */
+.openbtn.rotated svg {
+  /* Se aplicará esta clase al botón desde JS */
+  transform: rotate(180deg);
+}
+
+/* ------------------------------------------- */
+/* CONTENIDO PRINCIPAL - SIN CAMBIOS DE POSICIÓN */
+/* ------------------------------------------- */
+.main-wrapper {
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-left: 250px;
+  padding: 30px;
+  padding-top: calc(30px + var(--navbar-height));
+  flex-grow: 1;
+  transition: margin-left 0.3s ease;
+  background-color: var(--color-main-content-bg);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  color: var(--color-text-light);
+  margin: 20px;
+  margin-top: calc(20px + var(--navbar-height));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.main-content.container-fluid {
+  /* Dejar que Bootstrap controle el ancho total pero mantener el padding personalizado */
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-wrapper.sidebar-collapsed .main-content {
+  margin-left: 0;
+}
+
+.main-content h3 {
+  color: var(--color-accent-blue);
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+  border-bottom: 2px solid rgba(52, 152, 219, 0.3);
+  padding-bottom: 10px;
+}
+
+.main-content p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+/* ------------------------------------------- */
+/* HEADER DE LA SIDEBAR (Sin Cambios) */
+/* ------------------------------------------- */
+.sidebar .header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-top: 20px;
+  user-select: none;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.sidebar .header h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: var(--color-accent-blue);
+  text-shadow: 0 0 15px rgba(52, 152, 219, 0.9), 0 0 5px rgba(52, 152, 219, 0.5);
+  font-weight: 700;
+}
+
+.sidebar .header p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 3px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar .header p:hover {
+  transform: scale(1.05);
+  cursor: default;
+}
+
+/* ------------------------------------------- */
+/* ITEMS DEL MENÚ (Sin Cambios) */
+/* ------------------------------------------- */
+.sidebar .menu-item-wrapper {
+  margin-bottom: 5px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.sidebar .menu-item-wrapper a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 18px;
+  color: var(--color-link-text);
+  padding: 12px 20px;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.2s ease, color 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.sidebar .menu-item-wrapper a:hover {
+  color: var(--color-link-hover-text);
+  background-color: var(--color-link-hover-bg);
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar .menu-item-wrapper a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease-out;
+  pointer-events: none;
+}
+
+.sidebar .menu-item-wrapper a:hover::before {
+  left: 100%;
+}
+
+.sidebar .menu-item-wrapper img {
+  margin-right: 15px;
+  width: 30px;
+  height: 30px;
+  filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%)
+    contrast(100%) drop-shadow(0 0 3px rgba(0, 0, 0, 0.6));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.sidebar .menu-item-wrapper a:hover img {
+  transform: scale(1.1);
+  filter: invert(80%) sepia(100%) saturate(2000%) hue-rotate(180deg)
+    brightness(100%) contrast(100%) drop-shadow(0 0 5px rgba(52, 152, 219, 0.8));
+}
+
+.sidebar .menu-item-wrapper strong {
+  font-weight: 600;
+  font-size: 1em;
+  flex-grow: 1;
+}
+
+/* ------------------------------------------- */
+/* SUBMENÚS (Sin Cambios) */
+/* ------------------------------------------- */
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: rgba(30, 40, 50, 0.9);
+  border-left: 3px solid var(--color-accent-blue);
+  margin-top: -5px;
+  margin-left: 45px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+  padding-bottom: 0;
+}
+
+.submenu.hidden {
+  max-height: 0;
+  padding-bottom: 0;
+}
+
+.submenu:not(.hidden) {
+  max-height: 200px;
+  padding-bottom: 8px;
+}
+
+.submenu li a {
+  padding: 8px 10px 8px 15px;
+  color: var(--color-link-text);
+  font-size: 0.9em;
+  position: relative;
+  display: block;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+
+.submenu li a:hover {
+  background-color: var(--color-sidebar-bg);
+  transform: translateX(5px);
+  color: var(--color-accent-blue);
+}
+
+.submenu li a::before {
+  content: "•";
+  position: absolute;
+  left: 0px;
+  color: var(--color-accent-blue);
+  font-size: 0.8em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.submenu li a:hover::before {
+  transform: translateX(2px);
+}
+
+/* ------------------------------------------- */
+/* BOTÓN CERRAR SESIÓN (Ya está en navbar, posicionado por flexbox) */
+/* ------------------------------------------- */
+.logout-button {
+  background-color: var(--color-logout-button);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  display: inline-block;
+}
+
+.logout-button:hover {
+  background-color: var(--color-logout-button-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------- */
+/* ESTILOS DEL CARRUSEL           */
+/* ------------------------------------------- */
+#carrusel-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  background-color: var(--color-sidebar-bg);
+  margin-bottom: 20px;
+}
+
+.carrusel-slides {
+  display: flex;
+  width: 500%; /* Ajustado para 5 elementos (3 imágenes + 4 estadísticas) */
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carrusel-slides .carrusel-item {
+  width: 20%; /* 100% / 5 elementos */
+  height: 100%;
+  flex-shrink: 0; /* Evita que los elementos se encojan */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-link-text);
+  font-size: 1.5em;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  flex-direction: column; /* Para apilar título y valor */
+}
+
+.carrusel-slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrusel-item h4 {
+  margin-bottom: 10px;
+  color: var(--color-accent-green);
+  font-size: 1.8em;
+}
+
+.carrusel-item p {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--color-accent-blue);
+  line-height: 1; /* Eliminar espacio extra */
+}
+
+/* Carrusel - animación continua */
+.carrusel {
+	/* contenedor principal */
+	margin: 0 auto;
+	padding: 1rem 0;
+}
+
+.carrusel-viewport {
+	overflow: hidden;
+	width: 100%;
+  padding: 0.25rem; /* pequeño acolchado para separar del borde */
+}
+
+.carrusel-track {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	/* duplicado del contenido hace que el track tenga 2x contenido original;
+	   la animación desplaza de 0 a -50% para loop continuo */
+	animation: scroll var(--duration, 12s) linear infinite;
+}
+
+.carrusel-track:hover,
+.carrusel-viewport:hover {
+	animation-play-state: paused;
+}
+
+/* cada imagen ocupa un ancho fijo relativo (ajusta según diseño) */
+.carrusel-item {
+	flex: 0 0 auto;
+	width: 33.333%;
+	max-width: 480px;
+	height: auto;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* keyframes: desplaza el track hacia la izquierda hasta la mitad (por duplicado) */
+@keyframes scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* aseguro que los controles queden sobre el carrusel (ajustar si hay conflictos) */
+/* Se ocultan las flechas de navegación del carrusel */
+.carrusel-controls {
+	display: none !important;
+}
+
+/* ------------------------------------------- */
+/* ESTILOS DEL DASHBOARD (MEJORADO)           */
+/* ------------------------------------------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Ajuste de minmax para tarjetas más grandes */
+  gap: 25px; /* Aumento del espacio entre tarjetas */
+  padding: 10px; /* Pequeño padding alrededor del grid */
+}
+
+.card {
+  /* Fondo con un sutil gradiente */
+  background: linear-gradient(145deg, var(--color-sidebar-bg) 0%, rgba(44, 62, 80, 0.9) 100%);
+  padding: 25px; /* Más padding para que el contenido respire */
+  border-radius: 15px; /* Bordes más redondeados */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada */
+  border: 1px solid rgba(52, 152, 219, 0.4); /* Borde un poco más visible inicialmente */
+  text-align: center;
+  color: var(--color-link-text);
+  transition: all 0.3s ease-in-out; /* Transición más suave para todos los cambios */
+  position: relative; /* Para posibles efectos adicionales */
+  overflow: hidden; /* Para animaciones o efectos de borde */
+  border: 1px solid rgba(0,0,0,0.08); /* borde ligero para contraste */
+  border-radius: 0.75rem; /* radio más consistente */
+  padding: 1.25rem; /* usar valores similares a los de Bootstrap */
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(52, 152, 219, 0.1) 0%, transparent 70%); /* Sutil efecto de luz */
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02); /* Mayor elevación y ligero crecimiento al pasar el ratón */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), /* Sombra más fuerte */
+              0 0 25px var(--color-accent-blue); /* Efecto de brillo azul */
+  border-color: var(--color-accent-blue); /* Borde se vuelve más intenso */
+  background: linear-gradient(145deg, var(--color-link-hover-bg) 0%, var(--color-sidebar-bg) 100%); /* Fondo cambia al pasar el ratón */
+}
+
+.card h3 {
+  margin: 0 0 15px; /* Aumento del margen inferior */
+  color: var(--color-accent-green);
+  font-size: 1.6em; /* Un poco más grande */
+  text-shadow: 0 0 8px rgba(26, 188, 156, 0.6); /* Sombra de texto sutil para el título */
+  /* Añadir una línea divisoria sutil */
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(26, 188, 156, 0.3);
+  letter-spacing: 0.5px; /* Un poco de espaciado entre letras */
+}
+
+.card p {
+  margin: 15px 0 0; /* Margen superior para separarlo del título/línea */
+  font-size: 2.2em; /* Más grande para el valor */
+  color: var(--color-accent-blue);
+  font-weight: 800; /* Más negrita */
+  text-shadow: 0 0 15px rgba(52, 152, 219, 0.8), 0 0 5px rgba(52, 152, 219, 0.5); /* Efecto de brillo para el número */
+  letter-spacing: 1px; /* Espaciado para el número */
+}
+
+/* ------------------------------------------- */
+/* MODAL DE NOTIFICACIÓN            */
+/* ------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-link-text);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  transform: translateY(-20px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  position: relative;
+}
+
+.modal-overlay.visible .modal-content {
+  transform: translateY(0);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: var(--color-accent-blue);
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-link-text);
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--color-link-hover-bg);
+  color: var(--color-link-hover-text);
+}
+
+/* ------------------------------------------- */
+/* DISEÑO RESPONSIVE (MODIFICADO) */
+/* ------------------------------------------- */
+@media screen and (max-width: 768px) {
+  /* Sidebar en móvil */
+  .sidebar {
+    width: 0;
+    left: 0;
+    padding-top: 15px;
+    box-shadow: none;
+  }
+
+  .sidebar:not(.collapsed) {
+    width: 250px;
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Navbar en móvil */
+  .navbar {
+    margin-left: 0;
+    justify-content: space-between;
+    /* Mantener la separación */
+    padding: 0 10px;
+  }
+
+  /* Botón de menú en móvil */
+  .openbtn {
+    font-size: 18px;
+    padding: 8px 12px;
+    /* Ajuste para el tamaño de la flecha */
+  }
+
+  /* Rotar la flecha cuando la sidebar no está colapsada en móvil */
+  .openbtn.rotated svg {
+    transform: rotate(180deg);
+  }
+
+  /* Contenido principal en móvil */
+  .main-content {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 20px;
+    padding-top: calc(20px + var(--navbar-height));
+    border-radius: 0;
+    margin-top: calc(0px + var(--navbar-height));
+    flex-grow: 1;
+  }
+
+  .main-content.container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Ajustes para el header en móvil */
+  .sidebar .header h1 {
+    font-size: 2rem;
+  }
+
+  .sidebar .header p {
+    font-size: 1.1rem;
+  }
+
+  /* Carrusel en móvil */
+  #carrusel-container {
+    height: 150px;
+  }
+
+  .carrusel-item h4 {
+    font-size: 1.5em;
+  }
+
+  .carrusel-item p {
+    font-size: 2em;
+  }
+
+  .carrusel-controls button {
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+
+  /* Dashboard en móvil */
+  .dashboard {
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Ajuste para pantallas medianas */
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .card h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 1.5em;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    grid-template-columns: 1fr; /* Una columna en pantallas muy pequeñas */
+    gap: 15px;
+    padding: 5px;
+  }
+
+  .card {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .card h3 {
+    font-size: 1.2em;
+  }
+
+  .card p {
+    font-size: 1.6em;
+  }
+}

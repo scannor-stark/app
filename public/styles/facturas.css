@@ -1,0 +1,520 @@
+/* ------------------------------------------- */
+/* VARIABLES CSS GLOBALES (COPIADAS DE MENU.CSS)            */
+/* ------------------------------------------- */
+:root {
+  --color-sidebar-bg: #2c3e50;
+  /* Azul medianoche oscuro */
+  --color-link-text: #ecf0f1;
+  /* Blanco muy claro */
+  --color-link-hover-bg: #34495e;
+  /* Un gris azulado más oscuro para hover */
+  --color-link-hover-text: #ffffff;
+  /* Blanco puro para texto en hover */
+  --color-accent-blue: #3498db;
+  /* Azul vibrante para acentos */
+  --color-accent-green: #1abc9c;
+  /* Verde esmeralda para acentos alternativos */
+  --color-logout-button: #c0392b;
+  /* Rojo ladrillo para cerrar sesión */
+  --color-logout-button-hover: #e74c3c;
+  /* Rojo brillante para hover */
+  --color-main-content-bg: rgba(44, 62, 80, 0.8);
+  /* Fondo semi-transparente del contenido */
+  --color-text-light: #e0e0e0;
+  /* Texto claro general */
+  --color-text-dark: #333;
+  /* Texto oscuro para contraste */
+  --navbar-height: 70px;
+  /* Altura de la nueva barra de navegación */
+}
+
+/* ------------------------------------------- */
+/* ESTILOS BASE (ADAPTADO DE MENU.CSS)      */
+/* ------------------------------------------- */
+body,
+html {
+  height: 100%;
+  font-family: "Open Sans", sans-serif;
+  /* Usar el mismo fondo del body que en menu.html */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80")
+      no-repeat center center fixed;
+  background-size: cover;
+  color: var(--color-text-light); /* Usar la variable global */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  display: flex; /* Mantiene la estructura del body del menu */
+  flex-direction: column; /* Mantiene la estructura del body del menu */
+}
+
+/* ------------------------------------------- */
+/* Contenedor Principal (Simula el main-content del menú) */
+/* ------------------------------------------- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: var(--navbar-height) auto 20px auto; /* Deja espacio para la navbar si se implementa */
+    background-color: var(--color-main-content-bg); /* Fondo semi-transparente */
+    border-radius: 12px; /* Bordes redondeados del main-content */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Sombra del main-content */
+    padding: 30px; /* Padding del main-content */
+    box-sizing: border-box;
+    color: var(--color-text-light); /* Color de texto claro */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre secciones */
+}
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-accent-blue); /* Azul vibrante */
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(52, 152, 219, 0.7); /* Sombra de texto similar al menu */
+    border-bottom: 2px solid rgba(52, 152, 219, 0.3); /* Línea divisoria similar al menu */
+    padding-bottom: 10px;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Botones globales refinados */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--color-link-hover-text);
+  background: linear-gradient(180deg, var(--color-accent-blue), #2a7bb6);
+  border: none;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.35), inset 0 -2px 0 rgba(255,255,255,0.03);
+  transition: transform .18s ease, box-shadow .18s ease, filter .12s ease;
+  cursor: pointer;
+}
+.btn-base:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.45); filter:brightness(1.03); }
+.btn-base:active { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,0.35); }
+.btn-base:focus { outline: none; box-shadow: 0 0 0 5px rgba(52,152,219,0.16); }
+
+/* Specific Button Styles */
+.back-to-menu-btn {
+    background-color: var(--color-sidebar-bg); /* Color del sidebar */
+}
+
+.back-to-menu-btn:hover {
+    background-color: var(--color-link-hover-bg); /* Color de hover del sidebar */
+}
+
+.add-invoice-btn {
+    background-color: var(--color-accent-green); /* Verde esmeralda */
+}
+
+.add-invoice-btn:hover {
+    background-color: #159b81; /* Tono de verde más oscuro */
+}
+
+/* Action buttons specific */
+.btn-action {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--color-link-hover-bg), rgba(52,152,219,0.18));
+  color: var(--color-link-hover-text);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+}
+.btn-action:hover { background: linear-gradient(180deg, var(--color-accent-blue), #2a7bb6); }
+
+/* Intent-based variants */
+.btn-save-modal, .btn-success { background: linear-gradient(180deg, #1abc9c, #159b8a); }
+.btn-update-modal, .btn-warning { background: linear-gradient(180deg, #f39c12, #d68910); }
+.btn-delete, .btn-danger, .btn-cancel-modal { background: linear-gradient(180deg, #c0392b, #a12820); }
+
+/* compact modifier */
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 9px;
+}
+
+/* outline alt for dark backgrounds */
+.btn-outline-light {
+  background: transparent;
+  color: var(--color-link-text);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Invoices Grid Layout */
+.invoices-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .invoices-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.invoices-section {
+    background-color: var(--color-sidebar-bg); /* Fondo del sidebar */
+    border-radius: 10px; /* Redondeo de las tarjetas del dashboard */
+    padding: 25px; /* Padding de las tarjetas del dashboard */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Sombra de las tarjetas del dashboard */
+    border: 1px solid rgba(52, 152, 219, 0.4); /* Borde de las tarjetas del dashboard */
+    transition: all 0.3s ease-in-out;
+}
+
+.invoices-section:hover {
+    transform: translateY(-5px); /* Pequeña elevación al pasar el ratón */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), /* Sombra más fuerte */
+                0 0 25px var(--color-accent-blue); /* Efecto de brillo azul */
+    border-color: var(--color-accent-blue); /* Borde se vuelve más intenso */
+}
+
+.invoices-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-accent-blue); /* Azul vibrante */
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    border-bottom: 2px solid rgba(52, 152, 219, 0.3); /* Línea divisoria similar al menu */
+    padding-bottom: 10px;
+}
+
+.no-invoices {
+    text-align: center;
+    color: var(--color-text-light);
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Invoice Card */
+.invoice-card {
+    background-color: rgba(44, 62, 80, 0.9); /* Un poco más claro que el sidebar bg */
+    border: 1px solid rgba(52, 152, 219, 0.4); /* Borde similar a las tarjetas del dashboard */
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.invoice-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    border-color: var(--color-accent-green); /* Cambio de borde al pasar el ratón */
+}
+
+.invoice-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(52, 152, 219, 0.3); /* Línea divisoria */
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.invoice-card .invoice-number {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--color-accent-blue); /* Azul vibrante */
+}
+
+.invoice-card .status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+/* Status colors (manteniendo la consistencia) */
+.status.pendiente {
+    background-color: #f39c12; /* Naranja/Amarillo más oscuro */
+    color: white;
+}
+
+.status.pagada {
+    background-color: var(--color-accent-green); /* Verde esmeralda */
+    color: white;
+}
+
+.status.anulada {
+    background-color: var(--color-logout-button); /* Rojo ladrillo */
+    color: white;
+}
+
+.invoice-card .card-body p {
+    margin: 5px 0;
+    font-size: 0.95em;
+    color: var(--color-text-light);
+}
+
+.invoice-card .card-body strong {
+    color: var(--color-accent-blue); /* Azul vibrante para etiquetas */
+}
+
+.invoice-card .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    border-top: 1px solid rgba(52, 152, 219, 0.3);
+    padding-top: 10px;
+}
+
+.btn-action {
+    background-color: var(--color-link-hover-bg); /* Fondo de hover del sidebar */
+    color: var(--color-link-hover-text);
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-action:hover {
+    background-color: var(--color-accent-blue); /* Azul vibrante al pasar el ratón */
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background-color: var(--color-accent-green); /* Verde esmeralda */
+}
+.btn-edit:hover {
+    background-color: #159b81;
+}
+
+.btn-print {
+    background-color: #556270; /* Un gris azulado para imprimir */
+}
+.btn-print:hover {
+    background-color: #3f4a54;
+}
+
+
+/* Modal Styles (Adaptado de menu.css) */
+.modal {
+    display: none; /* Hidden by default; se muestra solo cuando tiene la clase .active */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.7); /* Fondo oscuro semi-transparente */
+    /* display removed here; .modal.active se encargará de mostrarlo como flex */
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Padding para el modal */
+    box-sizing: border-box;
+}
+
+/* Mostrar modal cuando tenga la clase 'active' (coincide con la lógica JS existente) */
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--color-sidebar-bg); /* Fondo del sidebar */
+    margin: auto; /* Centrar el contenido */
+    padding: 30px;
+    border: 1px solid var(--color-accent-blue); /* Borde con color de acento */
+    border-radius: 12px; /* Bordes redondeados */
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.7); /* Sombra más pronunciada */
+    position: relative;
+    box-sizing: border-box;
+    color: var(--color-text-light);
+}
+
+.close-button {
+    color: var(--color-logout-button); /* Rojo para cerrar */
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-logout-button-hover); /* Rojo más brillante */
+    transform: rotate(90deg); /* Animación al cerrar */
+    text-decoration: none;
+}
+
+.modal-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-accent-blue); /* Azul vibrante */
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em; /* Un poco más grande */
+    text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    border-bottom: 2px solid rgba(52, 152, 219, 0.3);
+    padding-bottom: 10px;
+}
+
+.modal-content form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+
+.modal-content form input[type="text"],
+.modal-content form input[type="number"],
+.modal-content form input[type="date"],
+.modal-content form select,
+.modal-content form textarea {
+    width: calc(100% - 22px); /* Ajustado para el padding/borde */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-accent-blue); /* Borde azul */
+    border-radius: 5px;
+    background-color: var(--color-link-hover-bg); /* Fondo de campo ligeramente más oscuro */
+    color: var(--color-link-text);
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* Placeholder color */
+.modal-content form input::placeholder,
+.modal-content form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0.9;
+}
+
+.modal-content form select option {
+    background-color: var(--color-link-hover-bg);
+    color: var(--color-link-text);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-cancel-modal {
+    background-color: var(--color-logout-button); /* Rojo ladrillo */
+}
+
+.btn-cancel-modal:hover {
+    background-color: var(--color-logout-button-hover);
+}
+
+.btn-save-modal {
+    background-color: var(--color-accent-green); /* Verde esmeralda */
+}
+
+.btn-save-modal:hover {
+    background-color: #159b81;
+}
+
+/* Responsive Adjustments (adaptado del menu.css) */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        margin: 10px auto; /* Ajuste el margen superior si no tienes navbar fija */
+        padding: 20px;
+        border-radius: 0; /* Sin bordes redondeados si la pantalla es pequeña */
+        margin-top: calc(10px + var(--navbar-height)); /* Se adapta si la navbar sigue estando */
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-base {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .invoices-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        gap: 20px;
+    }
+
+    .invoices-section {
+        padding: 20px;
+    }
+
+    .invoices-section h2 {
+        font-size: 1.5em;
+    }
+
+    .invoice-card {
+        padding: 12px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .modal-content h3 {
+        font-size: 1.5em;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-cancel-modal,
+    .btn-save-modal {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .btn-base {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .invoices-section {
+        padding: 15px;
+    }
+
+    .invoice-card {
+        padding: 10px;
+    }
+
+    .modal-content {
+        padding: 15px;
+    }
+}

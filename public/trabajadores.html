@@ -1,0 +1,768 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Gestión de Trabajadores - SERVIPOR2022C.A</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Bootstrap CSS para mejorar presentación -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-1CmrxMRARb6aLqgBO7yyAxTOQE2AKb9GfXnE6Z5aPZ6fQvK4GmZ7x9W5y0R8yT2D"
+    crossorigin="anonymous">
+  <style>
+    /* Variables CSS del tema oscuro/profesional - Consistentes con login.html y menu.html */
+    :root {
+      --color-sidebar-bg: #2c3e50;
+      /* Azul medianoche oscuro */
+      --color-link-text: #ecf0f1;
+      /* Blanco muy claro */
+      --color-link-hover-bg: #34495e;
+      /* Un gris azulado más oscuro para hover */
+      --color-link-hover-text: #ffffff;
+      /* Blanco puro para texto en hover */
+      --color-accent-blue: #3498db;
+      /* Azul vibrante para acentos */
+      --color-accent-green: #1abc9c;
+      /* Verde esmeralda para acentos alternativos */
+      --color-logout-button: #c0392b;
+      /* Rojo ladrillo para cerrar sesión */
+      --color-logout-button-hover: #e74c3c;
+      /* Rojo brillante para hover */
+      --color-main-content-bg: rgba(44, 62, 80, 0.8);
+      /* Fondo semi-transparente del contenido */
+      --color-text-light: #e0e0e0;
+      /* Texto claro general */
+      --dynamic-background-image: url("static/images/fondo.jpg");
+
+      /* Colores específicos para Trabajadores */
+      --worker-section-bg: rgba(44, 62, 80, 0.7);
+      /* Fondo de secciones */
+      --worker-section-border: var(--color-accent-blue);
+      /* Borde de secciones */
+      --worker-item-border: rgba(52, 152, 219, 0.4);
+      /* Borde de item de trabajador */
+      --worker-item-hover-bg: rgba(52, 152, 219, 0.1);
+      /* Hover de item de trabajador */
+      --worker-photo-border: var(--color-accent-blue);
+      /* Borde de foto de trabajador */
+      --worker-photo-shadow: rgba(52, 152, 219, 0.7);
+      /* Sombra de foto de trabajador */
+      --worker-name-color: var(--color-link-hover-text);
+      /* Color nombre trabajador */
+      --worker-roles-color: var(--color-accent-green);
+      /* Color roles trabajador */
+      --worker-id-color: var(--color-text-light);
+      /* Color ID trabajador */
+
+      /* Colores para botones */
+      --button-primary-bg: var(--color-accent-blue);
+      --button-primary-hover-bg: #2a7bb6;
+      --button-secondary-bg: var(--color-accent-green);
+      --button-secondary-hover-bg: #159b8a;
+      --button-danger-bg: var(--color-logout-button);
+      --button-danger-hover-bg: var(--color-logout-button-hover);
+
+      /* Formulario Modal (antes .form-section) */
+      --modal-bg: #2c3e50;
+      --modal-header-color: var(--color-accent-blue);
+      --modal-input-bg: #34495e;
+      --modal-input-text: var(--color-text-light);
+      --modal-input-border: var(--color-accent-blue);
+      --modal-button-save: var(--color-accent-green);
+      --modal-button-cancel: var(--color-logout-button);
+      --modal-input-focus-border: var(--color-accent-green);
+      --modal-input-focus-shadow: rgba(26, 188, 156, 0.6);
+      --modal-select-option-bg: var(--color-sidebar-bg);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Estilos Generales y Fondo */
+    /* ---------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      height: 100vh;
+      /* Asegura que ocupe toda la altura */
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        var(--dynamic-background-image) no-repeat center center fixed;
+      background-size: cover;
+      color: var(--color-text-light);
+      overflow-x: hidden;
+      /* Evita scroll horizontal */
+    }
+
+    /* ---------------------------------------------------- */
+    /* Contenedor Principal */
+    /* ---------------------------------------------------- */
+    .container {
+      max-width: 700px;
+      /* Aumentado para más espacio */
+      margin: 20px auto;
+      /* Margen superior e inferior para separación */
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      /* Más espacio entre secciones */
+      background-color: var(--color-main-content-bg);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      min-height: calc(100vh - 40px);
+      /* Para que el contenedor ocupe la mayor parte de la altura */
+    }
+
+    /* ---------------------------------------------------- */
+    /* Encabezados */
+    /* ---------------------------------------------------- */
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: 2.5px;
+      text-shadow: 0 0 15px rgba(52, 152, 219, 0.8);
+      color: var(--color-accent-blue);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      color: var(--color-accent-green);
+      /* Verde esmeralda para subtítulos */
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--color-accent-green);
+      padding-bottom: 10px;
+      user-select: none;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Lista de Trabajadores */
+    /* ---------------------------------------------------- */
+    .workers-list-section {
+      background: var(--worker-section-bg);
+      border-radius: 15px;
+      /* Más redondeado */
+      padding: 25px;
+      /* Más padding */
+      max-height: 500px;
+      /* Más alto */
+      overflow-y: auto;
+      box-shadow: 0 0 20px 2px var(--worker-section-border);
+      /* Sombra azul */
+      border: 2px solid var(--worker-section-border);
+    }
+
+    .worker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--worker-item-border);
+      /* Borde más suave y azulado */
+      padding: 15px 0;
+      /* Más padding */
+      cursor: pointer;
+      /* Indica que es clickeable */
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .worker-item:last-child {
+      border-bottom: none;
+      /* Quita el borde del último item */
+    }
+
+    .worker-item:hover {
+      background-color: var(--worker-item-hover-bg);
+      /* Resaltado azul tenue */
+      transform: translateY(-3px);
+    }
+
+    .worker-photo {
+      width: 60px;
+      /* Más grande */
+      height: 60px;
+      /* Más grande */
+      border-radius: 50%;
+      background-color: var(--worker-section-border);
+      /* Color de fondo si no hay imagen */
+      flex-shrink: 0;
+      object-fit: cover;
+      box-shadow: 0 0 10px 3px var(--worker-photo-shadow);
+      /* Sombra más pronunciada y azulada */
+      border: 3px solid var(--worker-photo-border);
+      /* Borde al rededor de la foto */
+    }
+
+    .worker-text {
+      flex-grow: 1;
+      margin-left: 20px;
+      /* Más margen */
+    }
+
+    .worker-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      /* Más grande */
+      color: var(--worker-name-color);
+    }
+
+    .worker-roles {
+      font-size: 1rem;
+      /* Más grande */
+      font-style: italic;
+      color: var(--worker-roles-color);
+      /* Verde esmeralda */
+      margin-top: 3px;
+    }
+
+    .worker-id {
+      font-size: 1rem;
+      /* Más grande */
+      color: var(--worker-id-color);
+      margin-left: 20px;
+      white-space: nowrap;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* Scrollbar styling for webkit */
+    .workers-list::-webkit-scrollbar {
+      width: 12px;
+      /* Más ancho */
+    }
+
+    .workers-list::-webkit-scrollbar-thumb {
+      background-color: var(--color-accent-blue);
+      border-radius: 6px;
+      /* Más redondeado */
+      border: 2px solid var(--worker-section-bg);
+      /* Borde para que se vea flotante */
+    }
+
+    .workers-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      /* Fondo del scrollbar */
+      border-radius: 6px;
+    }
+
+    .no-workers {
+      text-align: center;
+      font-style: italic;
+      color: rgba(224, 224, 224, 0.7);
+      margin-top: 20px;
+      user-select: none;
+      font-size: 1.1rem;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Estilos de Botones Generales (btn-base) */
+    /* ---------------------------------------------------- */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      /* Centrar los botones */
+      gap: 20px;
+      /* Más espacio entre ellos */
+      margin-top: 30px;
+      flex-wrap: wrap;
+      /* Permite que los botones se envuelvan */
+    }
+
+    /* Botones rediseñados: base y variantes */
+    .btn-base {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, rgba(52, 152, 219, 1), rgba(42, 123, 182, 1));
+      color: var(--color-link-hover-text);
+      border: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+    }
+
+    .btn-base:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-base:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.18);
+    }
+
+    /* Variantes */
+    .btn-success,
+    .btn-save-modal {
+      background: linear-gradient(180deg, #1abc9c, #159b8a);
+    }
+
+    .btn-update-modal,
+    .btn-warning {
+      background: linear-gradient(180deg, #f39c12, #d68910);
+    }
+
+    .btn-danger,
+    .btn-cancel-modal {
+      background: linear-gradient(180deg, #c0392b, #a12820);
+    }
+
+    /* Smaller action buttons inside list (edit/delete) */
+    .user-actions .btn-base {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Outline alternative */
+    .btn-outline-light {
+      background: transparent;
+      color: var(--color-link-text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Modal Styling - Consistente con el tema de facturas.html */
+    /* ---------------------------------------------------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s;
+      padding: 20px;
+      /* Padding general para el modal */
+      box-sizing: border-box;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--modal-bg);
+      border-radius: 15px;
+      /* Más redondeado */
+      padding: 30px;
+      /* Más padding */
+      min-width: 380px;
+      /* Ancho mínimo para escritorio */
+      max-width: 600px;
+      /* Ancho máximo */
+      width: 95vw;
+      /* Ocupa casi todo el ancho en móviles */
+      box-shadow: 0 0 30px 2px rgba(52, 152, 219, 0.9);
+      /* Sombra azul más pronunciada */
+      animation: popIn 0.5s;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid var(--modal-input-border);
+      /* Borde consistente */
+      position: relative;
+      /* Añadido para posicionar el botón de cierre */
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      80% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Estilo para el botón de cerrar del modal */
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: var(--color-text-light);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .close-button:hover {
+      color: var(--color-logout-button-hover);
+    }
+
+
+    .modal-content h3 {
+      color: var(--modal-header-color);
+      margin-bottom: 20px;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      font-size: 2rem;
+      text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    }
+
+    .modal-content form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      /* Más espacio entre campos */
+    }
+
+    .modal-content label {
+      color: var(--color-text-light);
+      font-size: 1rem;
+      margin-bottom: -8px;
+      /* Acerca la etiqueta al input */
+      font-weight: 600;
+    }
+
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      /* Más redondeado */
+      border: 1px solid var(--modal-input-border);
+      font-size: 1.05rem;
+      color: var(--modal-input-text);
+      background-color: var(--modal-input-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .modal-content input:focus,
+    .modal-content select:focus,
+    .modal-content textarea:focus {
+      outline: none;
+      border-color: var(--modal-input-focus-border);
+      box-shadow: 0 0 8px var(--modal-input-focus-shadow);
+    }
+
+    .modal-content textarea {
+      resize: vertical;
+      /* Permite redimensionar verticalmente */
+      min-height: 60px;
+    }
+
+    .modal-content .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      /* Más espacio entre botones */
+      margin-top: 25px;
+    }
+
+    .modal-content .modal-actions button {
+      padding: 12px 25px;
+      font-size: 1.05rem;
+      border-radius: 30px;
+      /* Forma de píldora */
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Clases de botones dentro del modal */
+    .btn-cancel-modal {
+      background: var(--modal-button-cancel);
+      color: var(--color-link-hover-text);
+    }
+
+    .btn-cancel-modal:hover {
+      background: var(--color-logout-button-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-save-modal {
+      background: var(--modal-button-save);
+      color: var(--color-link-hover-text);
+    }
+
+    .btn-save-modal:hover {
+      background: #159b8a;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-update-modal {
+      background: var(--color-accent-blue);
+      color: var(--color-link-hover-text);
+    }
+
+    .btn-update-modal:hover {
+      background: #2a7bb6;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Estilos Específicos para el Panel de Búsqueda de Trabajadores */
+    /* ---------------------------------------------------- */
+    .worker-search-panel {
+      border: 1px solid rgba(52, 152, 219, 0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      /* Para bordes redondeados en conjunto */
+      height: 44px;
+      /* Altura fija para alinear con el botón */
+    }
+
+    .worker-search-panel .input-group-text {
+      background-color: #34495e;
+      border: none;
+      border-right: 1px solid rgba(52, 152, 219, 0.25);
+      border-radius: 8px 0 0 8px;
+      color: #ecf0f1;
+      font-size: 1rem;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .worker-search-panel .form-control {
+      background-color: #34495e;
+      border: none;
+      border-left: 1px solid rgba(52, 152, 219, 0.25);
+      border-radius: 0 8px 8px 0;
+      color: #ecf0f1;
+      font-size: 1rem;
+      padding: 10px 15px;
+      height: 44px;
+    }
+
+    .worker-search-panel .form-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.6);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .workers-list-section {
+        padding: 20px;
+        max-height: 400px;
+      }
+
+      .worker-photo {
+        width: 50px;
+        height: 50px;
+        border-width: 2px;
+      }
+
+      .worker-text {
+        margin-left: 15px;
+      }
+
+      .worker-name {
+        font-size: 1.1rem;
+      }
+
+      .worker-roles,
+      .worker-id {
+        font-size: 0.9rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+
+      .btn-base {
+        width: 100%;
+        padding: 14px 28px;
+        font-size: 1.05rem;
+      }
+
+      /* Modal para móvil */
+      .modal-content {
+        padding: 25px 20px;
+        min-width: unset;
+      }
+
+      .modal-content h3 {
+        font-size: 1.7rem;
+        margin-bottom: 15px;
+      }
+
+      .modal-content label {
+        font-size: 0.9rem;
+      }
+
+      .modal-content input,
+      .modal-content select,
+      .modal-content textarea {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+      }
+
+      .modal-content .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4" role="main" aria-label="Gestión de trabajadores">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h1 class="mb-0">SERVIPOR2022C.A</h1>
+      <div>
+        <button class="btn btn-outline-light btn-base me-2" onclick="location.href='menu.html'">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <!-- Botón "Salir" eliminado intencionalmente -->
+      </div>
+    </div>
+
+    <div class="card workers-list-section">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 id="workers-select-title" class="h5 mb-0">Listado de Trabajadores</h2>
+          <div class="d-flex gap-2 align-items-center worker-search-panel">
+            <div class="input-group input-group-sm" style="width:320px;">
+              <span class="input-group-text bg-dark text-light" id="search-addon" style="border-radius: 8px 0 0 8px; border:1px solid rgba(52,152,219,0.25);">
+                <i class="fas fa-search"></i>
+              </span>
+              <input id="workerSearch" class="form-control" placeholder="Buscar por nombre o cédula" aria-label="Buscar trabajadores" aria-describedby="search-addon" style="font-size:1rem; height:44px; border-radius: 0 8px 8px 0; border:1px solid rgba(52,152,219,0.15);" />
+            </div>
+            <button id="addWorkerBtn" class="btn btn-success btn-base" title="Agregar trabajador"><i class="fas fa-user-plus"></i> Agregar</button>
+          </div>
+        </div>
+
+        <!-- Lista renderizada por JS: conservar id="workersList" -->
+        <div class="list-group" id="workersList" role="list" aria-multiselectable="false"></div>
+        <p id="noWorkersMsg" class="no-workers text-center mt-3" hidden>No hay trabajadores registrados.</p>
+      </div>
+    </div>
+    <!-- espacio inferior -->
+    <div class="mt-3"></div>
+  </div>
+
+  <div class="modal" id="workerModal">
+    <div class="modal-content">
+      <span class="close-button" id="closeModalSpan">&times;</span>
+      <h3 id="modalTitle">Agregar Nuevo Trabajador</h3>
+      <form id="workerForm">
+        <input type="hidden" id="workerId" name="id">
+        <div class="form-group">
+          <label for="identificacion">Identificación (Cédula):</label>
+          <input type="text" id="identificacion" name="identificacion" required>
+        </div>
+        <div class="form-group">
+          <label for="primer_nombre">Primer Nombre:</label>
+          <input type="text" id="primer_nombre" name="primer_nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="segundo_nombre">Segundo Nombre:</label>
+          <input type="text" id="segundo_nombre" name="segundo_nombre">
+        </div>
+        <div class="form-group">
+          <label for="primer_apellido">Primer Apellido:</label>
+          <input type="text" id="primer_apellido" name="primer_apellido" required>
+        </div>
+        <div class="form-group">
+          <label for="segundo_apellido">Segundo Apellido:</label>
+          <input type="text" id="segundo_apellido" name="segundo_apellido">
+        </div>
+        <div class="form-group">
+          <label for="fecha_nacimiento">Fecha de Nacimiento:</label>
+          <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+        </div>
+        <div class="form-group">
+          <label for="direccion_residencia">Dirección de Residencia:</label>
+          <input type="text" id="direccion_residencia" name="direccion_residencia">
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono:</label>
+          <input type="tel" id="telefono" name="telefono">
+        </div>
+        <div class="form-group">
+          <label for="cargo_id">Cargo:</label>
+          <select id="cargo_id" name="cargo_id" required>
+            <option value="">Seleccione un cargo</option>
+            <option value="1">Supervisor</option>
+            <option value="2">Operador</option>
+            <option value="3">Inspector</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="estatus_id">Estatus:</label>
+          <select id="estatus_id" name="estatus_id" required>
+            <option value="">Seleccione un estatus</option>
+            <option value="1">Activo</option>
+            <option value="2">Inactivo</option>
+            <option value="3">Vacaciones</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fecha_ingreso">Fecha de Ingreso:</label>
+          <input type="date" id="fecha_ingreso" name="fecha_ingreso">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-base btn-cancel-modal" id="cancelFormBtn"><i class="fas fa-times-circle"></i>
+            Cancelar</button>
+          <button type="submit" class="btn-base btn-save-modal" id="saveWorkerBtn"><i class="fas fa-save"></i> Guardar
+            Trabajador</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (opcional para componentes) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1FQNH1QZ1Wz0nq3r0b1z4rjO5jF6e1zK3Q9c6+0b6Q+"
+    crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/trabajadores.js') }}"></script>
+</body>
+
+</html>

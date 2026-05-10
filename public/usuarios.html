@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Gestión de Usuarios - SERVIPOR2022C.A</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-1CmrxMRARb6aLqgBO7yyAxTOQE2AKb9GfXnE6Z5aPZ6fQvK4GmZ7x9W5y0R8yT2D" crossorigin="anonymous">
+  <style>
+    /* ---------------------------------------------------- */
+    /* VARIABLES CSS - Paleta de Colores (Base) */
+    /* ---------------------------------------------------- */
+    :root {
+      --color-sidebar-bg: #2c3e50;
+      /* Azul medianoche oscuro */
+      --color-link-text: #ecf0f1;
+      /* Blanco muy claro */
+      --color-link-hover-text: #ffffff;
+      /* Blanco puro para texto en hover */
+      --color-accent-blue: #3498db;
+      /* Azul vibrante para acentos */
+      --color-accent-green: #1abc9c;
+      /* Verde esmeralda para acentos alternativos */
+      --color-logout-button: #c0392b;
+      /* Rojo ladrillo para cerrar sesión */
+      --color-logout-button-hover: #e74c3c;
+      /* Rojo brillante para hover */
+      --color-main-content-bg: rgba(44, 62, 80, 0.85);
+      /* Fondo semi-transparente más sólido */
+      --color-text-light: #e0e0e0;
+      /* Texto claro general */
+      --dynamic-background-image: url("static/images/fondo.jpg");
+
+      /* Colores específicos para Usuarios */
+      --user-item-border: rgba(52, 152, 219, 0.2);
+      --user-item-hover-bg: rgba(52, 152, 219, 0.1);
+      --user-photo-border: var(--color-accent-green);
+      /* Borde de foto a verde para contraste */
+      --user-role-status-color: #f39c12;
+      /* Naranja para estado/rol */
+      --user-email-color: var(--color-link-hover-text);
+      --user-id-color: var(--color-text-light);
+
+      /* Formulario Modal */
+      --modal-bg: #2c3e50;
+      --modal-header-color: var(--color-accent-blue);
+      --modal-input-bg: #34495e;
+      --modal-input-text: var(--color-text-light);
+      --modal-input-border: var(--color-accent-blue);
+      --modal-input-focus-border: var(--color-accent-green);
+      --modal-input-focus-shadow: rgba(26, 188, 156, 0.6);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Estilos Generales y Fondo */
+    /* ---------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      height: 100vh;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        var(--dynamic-background-image) no-repeat center center fixed;
+      background-size: cover;
+      color: var(--color-text-light);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Contenedor Principal */
+    /* ---------------------------------------------------- */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      background-color: var(--color-main-content-bg);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      border-radius: 18px;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Encabezados */
+    /* ---------------------------------------------------- */
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px rgba(52, 152, 219, 0.9);
+      color: var(--color-accent-blue);
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      color: var(--color-accent-green);
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 3px solid var(--color-accent-green);
+      padding-bottom: 12px;
+      user-select: none;
+      font-weight: 700;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Botones Generales y Base */
+    /* ---------------------------------------------------- */
+    .btn-base {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      color: var(--color-link-hover-text);
+      background: linear-gradient(180deg, rgba(52, 152, 219, 1) 0%, rgba(42, 123, 182, 1) 100%);
+      border: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      cursor: pointer;
+    }
+
+    .btn-base:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      filter: brightness(1.03);
+    }
+
+    .btn-base:active {
+      transform: translateY(-1px) scale(.997);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Variantes por intención */
+    .btn-save-modal,
+    .btn-success {
+      background: linear-gradient(180deg, #1abc9c 0%, #159b8a 100%);
+    }
+
+    .btn-update-modal,
+    .btn-warning {
+      background: linear-gradient(180deg, #f39c12 0%, #d68910 100%);
+    }
+
+    .btn-cancel-modal,
+    .btn-danger {
+      background: linear-gradient(180deg, #c0392b 0%, #a12820 100%);
+    }
+
+    /* Estilo del botón "Crear Usuario" (Mejorado para resaltar) */
+    .add-user-btn {
+      min-width: 140px; 
+      padding: 12px 25px; 
+      font-size: 1.1rem; 
+      font-weight: 800; 
+      background: linear-gradient(180deg, #1abc9c 0%, #0d7f6b 100%); /* Degradado más intenso */
+      box-shadow: 0 10px 30px rgba(26, 188, 156, 0.5); /* Sombra que destaca su color */
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .add-user-btn:hover {
+      transform: translateY(-4px) scale(1.03); 
+      box-shadow: 0 15px 40px rgba(26, 188, 156, 0.7); 
+      filter: brightness(1.1);
+    }
+    
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border-radius: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .btn-outline-light {
+      background: transparent;
+      color: var(--color-link-text);
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: none;
+    }
+
+    .btn-outline-light:hover:not(:disabled) {
+      background: var(--color-accent-blue);
+      color: var(--color-link-hover-text);
+      border-color: var(--color-accent-blue) !important;
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline-light:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Sección de Controles (Búsqueda, Paginación, Crear) */
+    /* ---------------------------------------------------- */
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .input-group#userSearchAddon,
+    .input-group .input-group-text {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.05));
+      color: var(--color-accent-blue);
+      border: none;
+      border-right: 1px solid rgba(52, 152, 219, 0.2);
+      border-radius: 10px 0 0 10px;
+      padding: 10px 12px;
+    }
+
+    .input-group {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+      border-radius: 10px;
+      border: 1px solid rgba(52, 152, 219, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    #userSearch {
+      background: transparent;
+      border: none;
+      color: var(--color-text-light);
+      font-size: 1.05rem;
+      padding: 10px 12px;
+      min-width: 280px;
+    }
+
+    #userSearch:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.01);
+      box-shadow: 0 0 0 6px rgba(52, 152, 219, 0.08);
+      transform: translateY(-1px);
+    }
+    
+    #usersPerPageSelect {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-color: rgba(52, 152, 219, 0.08);
+      color: var(--color-text-light);
+      border: 1px solid rgba(52, 152, 219, 0.12);
+      padding: 8px 36px 8px 12px;
+      border-radius: 10px;
+      height: 48px;
+      min-width: 130px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: box-shadow 0.18s ease, transform 0.12s ease, border-color 0.15s ease;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23e0e0e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 14px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Lista de Usuarios (Tarjetas) */
+    /* ---------------------------------------------------- */
+    .users-list-section {
+      background: linear-gradient(180deg, rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.7));
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(52, 152, 219, 0.18);
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .users-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .user-item {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.05));
+      border: 1px solid var(--user-item-border);
+      transition: all .25s ease-in-out;
+      cursor: pointer;
+      justify-content: space-between;
+    }
+
+    .user-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 20px var(--color-accent-blue);
+      background: var(--user-item-hover-bg);
+    }
+
+    .user-photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--user-photo-border);
+      box-shadow: 0 0 10px var(--user-photo-border);
+      flex-shrink: 0;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .user-email {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-link-hover-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-role-status {
+      font-size: 0.95rem;
+      color: var(--user-role-status-color);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .user-id {
+      font-size: 0.85rem;
+      color: rgba(224, 224, 224, 0.6);
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+      align-items: center;
+      margin-left: 8px;
+    }
+
+
+    /* ---------------------------------------------------- */
+    /* Modal Styling */
+    /* ---------------------------------------------------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--modal-bg);
+      border-radius: 15px;
+      padding: 30px;
+      min-width: 380px;
+      max-width: 600px;
+      width: 95vw;
+      box-shadow: 0 0 40px 5px rgba(52, 152, 219, 1);
+      animation: popIn 0.5s;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 3px solid var(--modal-input-border);
+      position: relative;
+    }
+
+    /* Resto de estilos de modal (close-button, input, form, actions) */
+    /* (Se mantienen los estilos originales para el interior del modal ya que eran funcionales) */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      80% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: var(--color-text-light);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .close-button:hover {
+      color: var(--color-logout-button-hover);
+    }
+
+    .modal-content h3 {
+      color: var(--modal-header-color);
+      margin-bottom: 20px;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    }
+
+    .modal-content form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .modal-content label {
+      color: var(--color-text-light);
+      font-size: 1rem;
+      margin-bottom: -8px;
+      font-weight: 600;
+    }
+
+    .modal-content input,
+    .modal-content select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--modal-input-border);
+      font-size: 1.05rem;
+      color: var(--modal-input-text);
+      background-color: var(--modal-input-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .modal-content input:focus,
+    .modal-content select:focus {
+      outline: none;
+      border-color: var(--modal-input-focus-border);
+      box-shadow: 0 0 8px var(--modal-input-focus-shadow);
+    }
+
+    .modal-content small {
+      color: var(--color-text-light);
+      font-size: 0.85rem;
+      margin-top: -8px;
+      opacity: 0.85;
+    }
+
+    .modal-content .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .modal-content .modal-actions button {
+      padding: 12px 25px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-cancel-modal:hover {
+      background: var(--color-logout-button-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-save-modal:hover {
+      background: #159b8a;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ---------------------------------------------------- */
+    /* Media Queries (Ajustadas) */
+    /* ---------------------------------------------------- */
+    @media (max-width: 900px) {
+      .users-list {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+
+      #userSearch {
+        min-width: unset;
+        flex: 1 1 200px;
+      }
+
+      .controls-bar {
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 20px;
+        margin: 15px auto;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      h2 {
+        font-size: 1.7rem;
+      }
+
+      .users-list-section {
+        padding: 15px;
+      }
+
+      .users-list {
+        grid-template-columns: 1fr;
+      }
+
+      .user-item {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .user-photo {
+        width: 60px;
+        height: 60px;
+      }
+
+      .user-info {
+        flex: 1 1 100%;
+        align-items: center;
+      }
+
+      .user-actions {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .controls-bar {
+        gap: 10px;
+      }
+      
+      .add-user-btn {
+        width: 100%; /* Ocupa el ancho completo */
+        margin-top: 10px; /* Espacio extra si envuelve en la barra de controles */
+        padding: 14px 25px;
+        font-size: 1.15rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" role="main" aria-label="Gestión de usuarios">
+    <h1>SERVIPOR2022C.A</h1>
+
+    <section class="users-list-section" aria-labelledby="users-title">
+      <h2 id="users-title">Gestión de Usuarios</h2>
+
+      <div class="controls-bar d-flex align-items-center gap-3 mb-4 flex-wrap">
+
+        <div class="input-group" style="max-width:480px;">
+          <span class="input-group-text" id="userSearchAddon"><i class="fas fa-search"
+              aria-hidden="true"></i></span>
+          <input id="userSearch" class="form-control" type="search" placeholder="Buscar por correo, cédula o nombre"
+            aria-label="Buscar usuarios" aria-describedby="userSearchAddon">
+        </div>
+
+        <select id="usersPerPageSelect" class="form-select" style="width:130px;">
+          <option value="5">5 por pág</option>
+          <option value="10" selected>10 por pág</option>
+          <option value="25">25 por pág</option>
+        </select>
+
+        <button class="btn-base btn-save-modal add-user-btn ms-auto" id="addUserBtn" aria-label="Crear nuevo usuario">
+          <i class="fas fa-user-plus" aria-hidden="true"></i> Crear Usuario
+        </button>
+
+      </div>
+      <div class="list-group users-list" id="usersList" role="list" aria-describedby="noUsersMsg" tabindex="0"></div>
+      <p id="noUsersMsg" class="no-users mt-3 text-center" hidden>No hay usuarios registrados que coincidan con la búsqueda.</p>
+
+      <nav class="d-flex justify-content-center align-items-center mt-4" aria-label="Paginación de usuarios">
+        <button id="prevUserPageBtn" class="btn btn-sm btn-outline-light me-3" disabled aria-label="Página anterior">&laquo;
+          Anterior</button>
+        <span id="userPageInfo" class="text-white fw-bold">Página 1 de 1</span>
+        <button id="nextUserPageBtn" class="btn btn-sm btn-outline-light ms-3" disabled aria-label="Página siguiente">Siguiente
+          &raquo;</button>
+      </nav>
+    </section>
+
+    <div class="btn-group">
+      <button class="btn btn-outline-light btn-base" id="volverBtn"><i class="fas fa-arrow-left"></i> Volver al Menú</button>
+    </div>
+
+  </div>
+
+  <div class="modal" id="userModal">
+    <div class="modal-content" role="document">
+      <button class="close-button" id="closeModalSpan" aria-label="Cerrar diálogo">&times;</button>
+      <h3 id="modalTitle">Nuevo Usuario</h3>
+      <form id="userForm">
+        <input type="hidden" id="userId" name="id">
+        <div class="form-group">
+          <label for="userEmail">Correo electrónico:</label>
+          <input type="email" id="userEmail" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="userPassword">Contraseña:</label>
+          <input type="password" id="userPassword" name="password" autocomplete="new-password" />
+          <small id="passwordHelp">Dejar vacío para no cambiar (solo en edición).</small>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Rol:</label>
+          <select id="userRole" name="role_id" required>
+            <option value="">Cargando roles...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userStatus">Estado:</label>
+          <select id="userStatus" name="status_id" required>
+            <option value="">Cargando estados...</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-base btn-cancel-modal" id="cancelBtn"><i class="fas fa-times-circle"></i>
+            Cancelar</button>
+          <button type="submit" class="btn-base btn-save-modal" id="saveBtn"><i class="fas fa-save"></i> Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1FQNH1QZ1Wz0nq3r0b1z4rjO5jF6e1zK3Q9c6+0b6Q+" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/usuarios.js') }}"></script>
+</body>
+
+</html>

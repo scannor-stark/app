@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Cancelar Factura - SERVIPOR2022C.A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap');
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Open Sans', sans-serif;
+    background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+  }
+  .container {
+    max-width: 350px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #f0c14b;
+    text-align: center;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+  }
+  .info-box {
+    background: rgba(0,0,0,0.55);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+    color: #fff;
+  }
+  .info-row {
+    margin-bottom: 8px;
+  }
+  .label {
+    font-weight: 700;
+    color: #f0c14b;
+  }
+  form {
+    background: rgba(0,0,0,0.55);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #f0c14b;
+  }
+  input[type="text"],
+  input[type="file"] {
+    width: 100%;
+    padding: 9px 12px;
+    margin-bottom: 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  input[type="text"]:focus,
+  input[type="file"]:focus {
+    outline: none;
+    box-shadow: 0 0 5px 2px #f0c14b;
+  }
+  button {
+    width: 100%;
+    padding: 12px 0;
+    background-color: #f0c14b;
+    border: none;
+    border-radius: 8px;
+    color: #222;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #d5ac2b;
+  }
+  button.back-button {
+    background: transparent;
+    border: 1.5px solid #f0c14b;
+    color: #f0c14b;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    width: fit-content;
+    margin-bottom: 10px;
+  }
+  button.back-button:hover {
+    background-color: #f0c14b33;
+  }
+  @media (max-height: 600px) {
+    .container {
+      height: 100vh;
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Cancelar factura">
+
+    <button class="back-button" id="btnBack" aria-label="Volver al detalle de factura">← Volver</button>
+    <h1>Comprobante de pago</h1>
+
+    <div class="info-box" id="invoiceSummary" aria-live="polite" aria-atomic="true">
+      <!-- Short invoice info will appear here -->
+    </div>
+
+    <form id="cancelForm" aria-label="Formulario para cancelar factura">
+      <label for="transactionNumber">Número de Transacción Bancaria *</label>
+      <input type="text" id="transactionNumber" name="transactionNumber" required placeholder="Ejemplo: TX123456789" />
+
+      <label for="receiptImage">Imagen del Comprobante (opcional)</label>
+      <input type="file" id="receiptImage" name="receiptImage" accept="image/*" />
+
+      <button type="submit">Confirmar Pago</button>
+    </form>
+  </div>
+
+<script>
+  // Sample invoices same as other pages
+  const invoices = [
+    {
+      id: "inv001",
+      service: "Amarre del Buque",
+      company: "Naviera Mar Azul S.A.",
+      vessel: "MV Oceanic Star",
+      port: "Puerto de Veracruz",
+      cost: 150,
+      serviceDate: "2024-04-10",
+      departureDate: "",
+      workers: ["Juan Pérez", "María López"],
+      vehicles: ["Camión 12", "Grúa 7"],
+      status: "pending"
+    },
+    {
+      id: "inv002",
+      service: "Inspección del Agua de Lastre",
+      company: "Compañía Portuaria López",
+      vessel: "SS Polar Voyager",
+      port: "Puerto de Altamira",
+      cost: 90,
+      serviceDate: "2024-04-12",
+      departureDate: "",
+      workers: ["Carlos Mendoza"],
+      vehicles: ["Vehículo 3"],
+      status: "pending"
+    },
+    {
+      id: "inv003",
+      service: "Recolección de Desechos Sólidos",
+      company: "Logística Portuaria Integral",
+      vessel: "MV Harbor Breeze",
+      port: "Puerto de Manzanillo",
+      cost: 120,
+      serviceDate: "2024-04-15",
+      departureDate: "",
+      workers: ["Lucía Gómez", "Pedro Ruiz"],
+      vehicles: ["Camión 5"],
+      status: "pending"
+    },
+    {
+      id: "inv004",
+      service: "Amarre del Buque",
+      company: "Terminales Portuarios SA",
+      vessel: "MV Pacific Star",
+      port: "Puerto de Lázaro Cárdenas",
+      cost: 150,
+      serviceDate: "2024-03-20",
+      departureDate: "2024-03-22",
+      workers: ["Ana Torres"],
+      vehicles: ["Grúa 9"],
+      status: "canceled",
+      transactionNumber: "TX123456789",
+      receiptImage: ""
+    },
+    {
+      id: "inv005",
+      service: "Inspección del Agua de Lastre",
+      company: "Exportadora del Sur",
+      vessel: "SS Atlantic Pearl",
+      port: "Puerto de Ensenada",
+      cost: 90,
+      serviceDate: "2024-03-18",
+      departureDate: "",
+      workers: ["Miguel Hernández"],
+      vehicles: ["Vehículo 1"],
+      status: "canceled",
+      transactionNumber: "TX987654321",
+      receiptImage: ""
+    }
+  ];
+
+  function loadInvoices() {
+    const data = localStorage.getItem('servipor_invoices');
+    if (data) {
+      let loaded = JSON.parse(data);
+      loaded.forEach(ldInv => {
+        let inv = invoices.find(i => i.id === ldInv.id);
+        if (inv) {
+          Object.assign(inv, ldInv);
+        }
+      });
+    }
+  }
+  loadInvoices();
+
+  function getQueryParam(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+  }
+
+  function showInvoiceSummary(inv) {
+    const box = document.getElementById('invoiceSummary');
+    box.innerHTML = `
+      <div><strong>Servicio:</strong> ${inv.service}</div>
+      <div><strong>Empresa:</strong> ${inv.company}</div>
+      <div><strong>Buque:</strong> ${inv.vessel}</div>
+      <div><strong>Puerto:</strong> ${inv.port}</div>
+      <div><strong>Costo:</strong> $${inv.cost} USD</div>
+    `;
+  }
+
+  document.getElementById('btnBack').addEventListener('click', () => {
+    const id = getQueryParam('id');
+    window.location.href = `facturas.html?id=${id}`;
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const id = getQueryParam('id');
+    if (!id) {
+      alert('No se encontró una factura válida.');
+      window.location.href = 'facturas.html';
+      return;
+    }
+    const invoice = invoices.find(inv => inv.id === id);
+    if (!invoice) {
+      alert('Factura no encontrada.');
+      window.location.href = 'facturas.html';
+      return;
+    }
+    if (invoice.status !== 'pending') {
+      alert('Esta factura ya fue cancelada.');
+      window.location.href = 'facturas.html';
+      return;
+    }
+    showInvoiceSummary(invoice);
+
+    const form = document.getElementById('cancelForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const transactionNumber = form.transactionNumber.value.trim();
+
+      if (!transactionNumber) {
+        alert('Por favor ingrese el número de transacción bancaria.');
+        return;
+      }
+
+      // If file selected, convert to base64
+      const fileInput = form.receiptImage;
+      let base64Image = "";
+      if (fileInput.files.length > 0) {
+        base64Image = await toBase64(fileInput.files[0]);
+      }
+
+      // Update invoice data
+      invoice.status = 'canceled';
+      invoice.transactionNumber = transactionNumber;
+      invoice.receiptImage = base64Image;
+
+      // Save to localStorage maintaining previously loaded data
+      const storedDataRaw = localStorage.getItem('servipor_invoices');
+      let storedData = storedDataRaw ? JSON.parse(storedDataRaw) : [];
+      // Remove old entry for this invoice if any
+      storedData = storedData.filter(item => item.id !== invoice.id);
+      storedData.push(invoice);
+      localStorage.setItem('servipor_invoices', JSON.stringify(storedData));
+
+      alert('Factura pagada con éxito.');
+      window.location.href = 'facturas.html';
+    });
+  });
+
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = error => reject(error);
+    });
+  }
+</script>
+</body>
+</html>

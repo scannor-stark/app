@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura Proforma</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            position: relative;
+        }
+	/* Contenedor principal para centrar el contenido y aplicar márgenes de página */
+        .container {
+            width: 21cm; /* Ancho de una página A4 */
+            min-height: 29.7cm; /* Altura de una página A4 */
+            margin: 0 auto;
+            padding: 1cm 1cm 1cm 1cm;
+            box-sizing: border-box;
+            position: relative; /* ¡CRUCIAL! Permite que los elementos hijos con 'position: absolute' se posicionen en relación a este contenedor. */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            padding: 5px;
+            display: inline-block;
+        }
+
+        /* --- ESTILOS PARA LA TABLA DE INFORMACIÓN PRINCIPAL --- */
+        .main-info-table {
+            width: 100%;
+            border-collapse: collapse; /* Para que los bordes de las celdas se fusionen */
+            margin-bottom: 20px;
+            border: 1px solid #000; /* Borde exterior para toda la tabla */
+	    table-layout: fixed;
+        }
+
+        .main-info-table td {
+            border: 1.5px solid #000; /* Borde para todas las celdas */
+            padding: 10px;
+            vertical-align: top; /* Alinea el contenido de la celda en la parte superior */
+        }
+	.main-info-table tr:nth-child(1) td {
+    	    padding: 20px 10px; /* Menos alto */
+	}
+	.main-info-table tr:nth-child(2) td {
+            padding: 30px 5px; /* Más alto, para dar espacio a la dirección */
+	}
+
+	/* Para la tercera fila */
+	.main-info-table tr:nth-child(3) td {
+ 
+	   padding: 0px 10px;
+	}
+        .main-info-table label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block; /* Para que la etiqueta ocupe su propia línea */
+        }
+
+        .main-info-table span {
+            font-size: 1.1em;
+            line-height: 1.2;
+        }
+	table {
+    	    width: 100%;
+   	    border-collapse: collapse; /* Asegura que los bordes se unan */
+  	}
+ 	th, td {
+    	    padding: 8px;
+            text-align: left;
+            vertical-align: top; /* Alinea el contenido en la parte superior de la celda */
+  	}
+
+  /* Estilo para los encabezados de la tabla */
+  	th {
+            border: 1px solid black;
+  	}
+
+  /* Estilo para las celdas de la primera fila de datos (vacía) */
+  	.data-row td {
+    	   border: 1px solid black;
+	   border-left: 1px white;
+	   border-right: 1px white;
+    	   height: 30px; /* Ajusta esta altura si es necesario para que coincida con el espacio en el Word */
+ 	}
+
+  /* Estilos para las filas de resumen */
+ 	.summary-row td {
+   	   border-top: none;
+    	   border-bottom: none;
+    	   border-right: none;
+  	}
+
+  	.summary-row .label {
+   	   border-left: 1px white;
+    	   border-right: none; /* Asegura que no tenga borde derecho */
+    	   border-top: none;
+    	   border-bottom: none;
+	   
+  	}
+
+  	.summary-row .value {
+   	   border: none; /* Las celdas de valor del resumen no tienen bordes */
+  	}
+
+  /* Aseguramos los bordes externos de la tabla */
+ 	table {
+           border: 1px solid black;
+ 	 }
+	 footer {
+            margin-top: 150px;
+            font-size: 0.8em;
+            text-align: center;
+            padding: 10px;
+            line-height: 0.5;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+    <header>
+        <h1>FACTURA PROFORMA Nº {{ invoice.number }}</h1>
+    </header>
+
+    <table class="main-info-table">
+        <tr>
+            <td>
+                <label>Nombre o Razón Social:</label>
+                <span>{{ invoice.company_name }}</span>
+            </td>
+            <td>
+                <label>Lugar y Fecha:</label>
+                <span>{{ invoice.date_location }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label>Dirección Fiscal:</label>
+                <span>{{ invoice.address }}</span>
+            </td>
+            <td>
+                <label>Condiciones de Pago:</label>
+                <span>{{ invoice.payment_terms | upper }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label>NUMERO:</label>
+                <span>{{ invoice.number }}</span>
+            </td>
+            <td>
+                <label>RIF</label>
+                <span>{{ invoice.rif }}</span>
+            </td>
+        </tr>
+  <table>
+  <tr>
+    <th>Cantidad</th>
+    <th>Descripción</th>
+    <th>P.unitario €</th>
+    <th>Total €</th>
+  </tr>
+  <tr class="data-row">
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr class="summary-row">
+    <td colspan="2"></td>
+    <td class="label">SUB TOTAL</td>
+    <td class="value">{{ subtotal }}</td>
+  </tr>
+  <tr class="summary-row">
+    <td colspan="2"></td>
+    <td class="label">EXENTO</td>
+    <td class="value"></td>
+  </tr>
+  <tr class="summary-row">
+    <td colspan="2"></td>
+    <td class="label">BASE IMPONIBLE</td>
+    <td class="value"></td>
+  </tr>
+  <tr class="summary-row">
+    <td colspan="2"></td>
+    <td class="label">IVA (16%)</td>
+    <td class="value"></td>
+  </tr>
+  <tr class="summary-row">
+    <td colspan="2"></td>
+    <td class="label">TOTAL PAGAR €uros</td>
+    <td class="value">{{ total }}</td>
+  </tr>
+</table>
+    <footer>
+        <p>Calle Principal Safari Carabobo, parcela V-225, Tocuyito, Edo Carabobo, sucursal Calle Principal de </p>
+	<p>Taborda, Edf Rondon piso 7 oficina 7-b, Puerto Cabello, Estado Carabobo.</p>
+        <p>Teléfono 0426 5430610-0412 4405392</p>
+    </footer>
+</div>
+</body>
+</html>

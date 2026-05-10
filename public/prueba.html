@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Panel de Facturación - SERVIPOR2022C.A</title>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.60),rgba(0,0,0,0.60)), url('images/fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    .main-layout {
+      display: flex;
+      height: 100vh;
+      min-height: 500px;
+      width: 100vw;
+    }
+    .left-panel, .center-panel, .right-panel {
+      padding: 22px 10px;
+      overflow-y: auto;
+    }
+    .left-panel {
+      width: 22vw;
+      background: rgba(26, 31, 35, .65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 2px solid #f0c14b55;
+      min-width: 160px;
+      max-width: 260px;
+    }
+    .center-panel {
+      width: 36vw;
+      min-width: 300px;
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(38, 38, 40, 0.67);
+      border-right: 2px solid #f0c14b44;
+      border-left: 2px solid #f0c14b33;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .right-panel {
+      width: 38vw;
+      min-width: 270px;
+      background: rgba(26, 31, 35, .75);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    h2 {
+      color: #f0c14b;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.18rem;
+    }
+    .factura-list, .left-factura-list {
+      width: 98%;
+      padding: 0;
+      list-style: none;
+    }
+    .factura-item, .left-factura-item  {
+      background: rgba(120,110,41,0.10);
+      border-radius: 9px;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      box-shadow: 0 0 6px rgba(240, 193, 75, 0.07);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.18s, border 0.18s;
+      color: #fff;
+      min-height: 36px;
+    }
+    .factura-item.selected, .left-factura-item.selected {
+      background: rgba(240, 193, 75, 0.13);
+      border-color: #f0c14b;
+      color: #f0c14b;
+    }
+    .factura-item:hover, .left-factura-item:hover {
+      background: rgba(240, 193, 75, 0.18);
+    }
+    .detalle-block {
+      background: rgba(0,0,0,.52);
+      border-radius: 10px;
+      box-shadow: 0 0 15px 2px rgba(240,193,75,0.5);
+      padding: 18px;
+      margin: 28px 12px 12px 12px;
+      font-size: 1.06rem;
+      color: #fff;
+    }
+    .detalle-block span {
+      color: #f0c14b;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+    @media (max-width: 900px) {
+      .main-layout {
+        flex-direction: column;
+      }
+      .left-panel, .right-panel, .center-panel {
+        width: 100vw;
+        min-width: 180px;
+        max-width: unset;
+      }
+      .center-panel {border: none;}
+      .right-panel {border: none;}
+    }
+  </style>
+</head>
+<body>
+<div class="main-layout">
+  <aside class="left-panel">
+    <h2>Facturas</h2>
+    <ul class="left-factura-list" id="leftFacturaList"></ul>
+  </aside>
+  <main class="center-panel">
+    <h2>Lista de Facturas</h2>
+    <ul class="factura-list" id="facturaList"></ul>
+  </main>
+  <aside class="right-panel">
+    <h2>Detalle de Factura</h2>
+    <div class="detalle-block" id="detalleFactura">Seleccione una factura para ver su detalle</div>
+  </aside>
+</div>
+<script>
+// --- Lógica para cargar y mostrar facturas y detalle ---
+
+let facturasCache = [];
+let selectedFacturaId = null;
+
+function renderFacturasList(facturas) {
+  // Centro
+  const ul = document.getElementById('facturaList');
+  ul.innerHTML = "";
+  facturas.forEach(f => {
+    const li = document.createElement('li');
+    li.className = "factura-item" + (selectedFacturaId === f.id ? " selected" : "");
+    li.textContent = `${f.service || "Servicio"} | ${f.company || "Empresa"} | ${f.status}`;
+    li.onclick = () => seleccionarFactura(f.id);
+    ul.appendChild(li);
+  });
+}
+
+function renderLeftFacturas(facturas) {
+  // Izquierda
+  const ul = document.getElementById('leftFacturaList');
+  ul.innerHTML = "";
+  facturas.forEach(f => {
+    const li = document.createElement('li');
+    li.className = "left-factura-item" + (selectedFacturaId === f.id ? " selected" : "");
+    li.textContent = f.id;
+    li.onclick = () => seleccionarFactura(f.id);
+    ul.appendChild(li);
+  });
+}
+
+function renderDetalleFactura(fac) {
+  const cont = document.getElementById('detalleFactura');
+  if (!fac) {
+    cont.innerHTML = "<em>No existe información...</em>";
+    return;
+  }
+  cont.innerHTML = `
+    <div><span>Servicio:</span> ${fac.service || ""} </div>
+    <div><span>Empresa:</span> ${fac.company || ""} </div>
+    <div><span>Buque:</span> ${fac.vessel || ""} </div>
+    <div><span>Puerto:</span> ${fac.port || ""} </div>
+    <div><span>Costo:</span> $${fac.cost || ""} USD </div>
+    <div><span>Fecha del Servicio:</span> ${fac.serviceDate || ""} </div>
+    ${fac.departureDate ? `<div><span>Fecha de Zarpe:</span> ${fac.departureDate}</div>` : ""}
+    ${fac.workers && fac.workers.length
+      ? `<div><span>Trabajadores:</span><ul>${fac.workers.map(w => `<li>${w}</li>`).join('')}</ul></div>` : ""}
+    ${fac.vehicles && fac.vehicles.length
+      ? `<div><span>Vehículos:</span><ul>${fac.vehicles.map(v => `<li>${v}</li>`).join('')}</ul></div>` : ""}
+    ${fac.status === "canceled" && fac.transactionNumber ? `<div><span>N° Transacción:</span> ${fac.transactionNumber}</div>` : ""}
+    ${fac.status === "canceled" && fac.receiptImage ? `<div><img src="${fac.receiptImage}" alt="comprobante" style="max-width:120px;border-radius:6px;border:1px solid #f0c14b;margin-top:8px"></div>` : ""}
+    <div><span>Estado:</span> ${fac.status}</div>
+  `;
+}
+
+function seleccionarFactura(id) {
+  selectedFacturaId = id;
+  renderFacturasList(facturasCache);
+  renderLeftFacturas(facturasCache);
+  cargarDetalleFactura(id);
+}
+
+function cargarTodasFacturas() {
+  fetch('/api/facturas').then(r => r.json()).then(datos => {
+    facturasCache = datos;
+    renderFacturasList(datos);
+    renderLeftFacturas(datos);
+    if (facturasCache.length && !selectedFacturaId) {
+      seleccionarFactura(facturasCache[0].id);
+    }
+  }).catch(err => {
+    document.getElementById('facturaList').innerHTML = "<em>Error cargando facturas</em>";
+    document.getElementById('leftFacturaList').innerHTML = "";
+    console.error(err);
+  });
+}
+
+function cargarDetalleFactura(id) {
+  fetch(`/api/facturas/${id}`).then(r => r.json()).then(data => {
+    renderDetalleFactura(data);
+  }).catch(err => {
+    renderDetalleFactura(null);
+    console.error(err);
+  });
+}
+
+// Inicialización al cargar página
+window.addEventListener("DOMContentLoaded", cargarTodasFacturas);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <title>Selección de Terminal - SERVIPOR2022C.A</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html {
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('images/fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .container {
+      max-width: 420px;
+      min-height: 100vh;
+      padding: 32px 18px 18px 18px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+    .header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      color: #f0c14b;
+      text-shadow: 0 0 6px rgba(0,0,0,0.7);
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff9;
+      text-shadow: 0 0 5px #000a;
+    }
+    .form-box {
+      background: rgba(0,0,0,0.55);
+      border-radius: 14px;
+      box-shadow: 0 0 15px 2px rgba(240,193,75,0.6);
+      padding: 28px 18px 18px 18px;
+      animation: popIn 0.6s;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      80% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    label {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 2px;
+      display: block;
+      margin-top: 10px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    select, input[type=radio] {
+      margin-bottom: 8px;
+    }
+    select {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+      width: 100%;
+      background: #fff8e1;
+      color: #222;
+      transition: box-shadow 0.2s;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 600;
+    }
+    select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #f0c14b;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .form-actions button {
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #f0c14b 60%, #fff700 100%);
+      color: #222;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px 0 #f0c14b55;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .form-actions button:hover {
+      background: #fff700;
+      color: #f0c14b;
+      transform: scale(1.04);
+    }
+    .btn-atras {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      background: #222b;
+      color: #f0c14b;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      box-shadow: 0 6px 24px 0 rgba(240,193,75,0.18);
+      cursor: pointer;
+      transition: background 0.22s, color 0.22s, transform 0.15s;
+      z-index: 9999;
+    }
+    .btn-atras:hover, .btn-atras:focus {
+      background: #f0c14b;
+      color: #222;
+      outline: none;
+      transform: translateY(-2px) scale(1.03);
+    }
+    @media (max-width: 600px) {
+      .btn-atras {
+        left: 6px;
+        top: 6px;
+        padding: 10px 16px;
+        font-size: 1rem;
+      }
+    }
+    .success-msg {
+      color: #4caf50;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      margin-top: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .radio-group label {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #f0c14b;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-group input[type=radio] {
+      accent-color: #f0c14b;
+      margin-right: 6px;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <button class="btn-atras" onclick="window.location.href='trabajadores.html'">Atrás</button>
+  <div class="container" role="main" aria-label="Selección de terminal">
+    <div class="header">
+      <h1>SERVIPOR2022C.A</h1>
+      <p>Seleccione el terminal donde se realizará el servicio</p>
+    </div>
+    <div class="form-box">
+      <form id="terminalForm" autocomplete="off">
+        <label for="terminal">Terminal</label>
+        <select id="terminal" name="terminal" required>
+          <option value="">Cargando terminales...</option>
+        </select>
+        <div class="radio-group">
+          <label><input type="radio" name="formato" value="proforma" required> Proforma</label>
+          <label><input type="radio" name="formato" value="factura"> Factura</label>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Siguiente</button>
+        </div>
+      </form>
+      <div id="successMsg" class="success-msg" style="display:none;">¡Terminal guardado correctamente!</div>
+    </div>
+  </div>
+<script>
+// --- Configuración de ejemplo para conexión a la API ---
+const API_BASE_URL = 'https://api.ejemplo.com'; // <-- Cambia esta URL por la de tu API
+
+const terminalForm = document.getElementById('terminalForm');
+const terminalSelect = document.getElementById('terminal');
+const successMsg = document.getElementById('successMsg');
+
+// Cargar terminales desde la API
+async function cargarTerminales() {
+  try {
+    // const res = await fetch(`${API_BASE_URL}/terminales`);
+    // const terminales = await res.json();
+    // --- Ejemplo de terminales ---
+    const terminales = [
+      { id: 'vopak', nombre: 'Vopak' },
+      { id: 'ocamar', nombre: 'Ocamar' },
+      { id: 'bolipuerto', nombre: 'Bolipuerto' }
+    ];
+    terminalSelect.innerHTML = '<option value="">Seleccione un terminal</option>' +
+      terminales.map(t => `<option value="${t.id}">${t.nombre}</option>`).join('');
+  } catch (e) {
+    terminalSelect.innerHTML = '<option value="">No se pudieron cargar los terminales</option>';
+  }
+}
+cargarTerminales();
+
+// Guardar selección y generar documentos
+terminalForm.onsubmit = function(e) {
+  e.preventDefault();
+  const terminal = terminalSelect.value;
+  const formato = terminalForm.formato.value;
+  if (!terminal || !formato) return;
+  localStorage.setItem('servipor_terminal', terminal);
+  successMsg.style.display = 'block';
+  setTimeout(() => {
+    successMsg.style.display = 'none';
+    // Lógica para imprimir formato y comunicado
+    // Aquí puedes hacer fetch a la API para obtener los datos necesarios
+    // y redirigir a la plantilla correspondiente
+    if (formato === 'proforma') {
+      // window.open('proforma.html', '_blank');
+      alert('Se imprimirá la proforma y el comunicado del terminal seleccionado.');
+    } else {
+      // window.open('factura.html', '_blank');
+      alert('Se imprimirá la factura y el comunicado del terminal seleccionado.');
+    }
+    // Lógica para imprimir comunicado PDF según terminal
+    // let plantilla = '';
+    // if (terminal === 'vopak') plantilla = 'pantilla vopak.html';
+    // else if (terminal === 'ocamar') plantilla = 'pantilla ocamar.html';
+    // else if (terminal === 'bolipuerto') plantilla = 'pantilla bolipuerto.html';
+    // window.open(plantilla, '_blank');
+    // Al finalizar, volver al menú principal
+    window.location.href = 'menu.html';
+  }, 1200);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interfaz de Usuario Profesional</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <!-- Bootstrap CSS (sin alterar colores personalizados) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1CmrxMRARb6aLqgBO7yyAxTOQE2AKb9GfXnE6Z5aPZ6fQvK4GmZ7x9W5y0R8yT2D" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/menu.css') }}">
+  </head>
+
+  <body>
+    <div class="main-wrapper" id="mainWrapper">
+      <header class="navbar">
+        <button class="openbtn" id="toggleSidebar" aria-label="Toggle Sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 17l5-5-5-5v10z" />
+          </svg>
+        </button>
+      </header>
+
+      <div id="mySidebar" class="sidebar">
+        <div class="header">
+          <h1>Panel Admin</h1>
+          <p>Bienvenido</p>
+        </div>
+        <div class="menu-item-wrapper">
+          <a href="agenda.html" aria-label="Ir a Agenda">
+            <img src="{{ url_for('static', filename='images/calendario.png') }}" alt="Agenda de citas" />
+            <strong>Agenda</strong>
+          </a>
+        </div>
+
+        <div id="servicioMenuItem" class="menu-item-wrapper">
+          <a href="servicios.html" aria-label="Ir a Servicios">
+            <img src="{{ url_for('static', filename='images/buques.png') }}" alt="Servicios disponibles" />
+            <strong>Servicio</strong>
+          </a>
+        </div>
+
+        <div id="facturaMenuItem" class="menu-item-wrapper">
+          <a href="facturas.html" aria-label="Ir a Facturación">
+            <img src="{{ url_for('static', filename='images/factura.png') }}" alt="Facturación de servicios" />
+            <strong>Facturar</strong>
+          </a>
+        </div>
+
+        <div id="trabajadoresMenuItem" class="menu-item-wrapper">
+          <a href="trabajadores.html" aria-label="Ver Trabajadores">
+            <img src="{{ url_for('static', filename='images/trabajadores.png') }}" alt="Listado de trabajadores" />
+            <strong>Trabajadores</strong>
+          </a>
+        </div>
+
+        <div id="usuariosMenuItem" class="menu-item-wrapper">
+          <a href="usuarios.html" aria-label="Administrar Usuarios">
+            <img src="{{ url_for('static', filename='images/perfil.png') }}" alt="Gestión de usuarios" />
+            <strong>Usuarios</strong>
+          </a>
+        </div>
+
+        <div id="masOpcionesMenuItem" class="menu-item-wrapper">
+          <a href="agregar_formulario.html" aria-label="Más opciones">
+            <img src="{{ url_for('static', filename='images/menu.png') }}" alt="Más opciones del sistema" />
+            <strong>Más</strong>
+          </a>
+        </div>
+
+        <div class="menu-item-wrapper logout-wrapper">
+          <a href="login.html" class="logout-button" id="logoutButton" aria-label="Cerrar sesión">Cerrar Sesión</a>
+        </div>
+      </div>
+
+      <div id="mainContent" class="main-content container-fluid">
+        <div id="carrusel-container" class="carrusel" aria-label="Carrusel de imágenes">
+          <div class="carrusel-viewport">
+            <div class="carrusel-track" id="carruselTrack">
+              <img
+                src="{{ url_for('static', filename='images/barco_1.jpg') }}"
+                alt="Imagen 1 del Carrusel"
+                class="carrusel-item"
+                loading="lazy" />
+              <img
+                src="{{ url_for('static', filename='images/barco_2.jpg') }}"
+                alt="Imagen 2 del Carrusel"
+                class="carrusel-item"
+                loading="lazy" />
+              <img
+                src="{{ url_for('static', filename='images/barco_3.jpg') }}"
+                alt="Imagen 3 del Carrusel"
+                class="carrusel-item"
+                loading="lazy" />
+            </div>
+          </div>
+          <!-- controles eliminados: navegación manual por flechas removida -->
+        </div>
+
+        <h2 class="dashboard-title">Resumen del Sistema</h2>
+        <main class="dashboard">
+          <div class="card">
+            <h3>Servicio Más Realizado (Último Mes)</h3>
+            <p id="dashboard-servicio-mas-realizado">Cargando...</p>
+          </div>
+          <div class="card">
+            <h3>Terminal Portuario en funcionamiento (Último Mes)</h3>
+            <p id="dashboard-terminal-mas-trabajado">Cargando...</p>
+          </div>
+          <div class="card">
+            <h3>Sesiones Activas (Últimas 24hrs)</h3>
+            <p id="dashboard-sesiones-24h">Cargando...</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="logoutModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Cerrar">&times;</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalMessage"></p>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1FQNH1QZ1Wz0nq3r0b1z4rjO5jF6e1zK3Q9c6+0b6Q+" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+  </body>
+</html>

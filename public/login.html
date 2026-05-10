@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión - SERVIPOR2022C.A</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Variables CSS basadas en menu.html */
+      :root {
+        --color-sidebar-bg: #2c3e50; /* Azul medianoche oscuro */
+        --color-link-text: #ecf0f1; /* Blanco muy claro */
+        --color-link-hover-bg: #34495e; /* Un gris azulado más oscuro para hover */
+        --color-link-hover-text: #ffffff; /* Blanco puro para texto en hover */
+        --color-accent-blue: #3498db; /* Azul vibrante para acentos */
+        --color-accent-green: #1abc9c; /* Verde esmeralda para acentos alternativos */
+        --color-logout-button: #c0392b; /* Rojo ladrillo para cerrar sesión */
+        --color-logout-button-hover: #e74c3c; /* Rojo brillante para hover */
+        --color-main-content-bg: rgba(
+          44,
+          62,
+          80,
+          0.8
+        ); /* Fondo semi-transparente del contenido */
+        --color-text-light: #e0e0e0; /* Texto claro general (usado para el texto principal del body) */
+
+        /* Variables adicionales para el formulario de login, basadas en los colores del tema */
+        --form-bg-color: rgba(
+          44,
+          62,
+          80,
+          0.9
+        ); /* Fondo del contenedor de login, similar al main-content */
+        --input-border-color: #556c80; /* Borde de input más oscuro */
+        --input-focus-border: var(
+          --color-accent-blue
+        ); /* Borde de input al enfocar */
+        --button-bg: var(
+          --color-accent-blue
+        ); /* Botón de submit con color de acento */
+        --button-hover-bg: #2a7bb6; /* Tono más oscuro para hover del botón */
+        --text-color-dark-contrast: #ffffff; /* Color de texto para contrastar con fondos oscuros */
+        --shadow-dark: rgba(0, 0, 0, 0.6); /* Sombra más oscura */
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif; /* Usar la misma fuente principal */
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80")
+            no-repeat center center fixed;
+        background-size: cover;
+        color: var(--color-text-light); /* Texto general claro */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden; /* Evitar scroll en body si no es necesario */
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 2.5rem; /* Aumentar margen inferior */
+        padding: 1rem;
+        width: 100%;
+        color: var(--color-text-light); /* Texto del header claro */
+      }
+
+      .header h1 {
+        font-family: "Montserrat", sans-serif; /* Usar la misma fuente para títulos */
+        color: var(--color-accent-blue); /* Título en color de acento */
+        margin-bottom: 0.5rem;
+        font-size: 2.8rem; /* Tamaño de fuente más grande */
+        text-shadow: 0 0 15px rgba(52, 152, 219, 0.8); /* Sombra de texto azul */
+      }
+
+      .header p {
+        color: var(--color-link-text); /* Párrafo más claro */
+        font-size: 1.2rem; /* Tamaño de fuente más grande */
+        margin-top: 0;
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+      }
+
+      .header hr {
+        border: none;
+        border-top: 2px solid var(--color-accent-blue); /* Separador con color de acento */
+        width: 80px; /* Más ancho */
+        margin: 1.5rem auto; /* Más margen */
+      }
+
+      .login-container {
+        background-color: var(
+          --form-bg-color
+        ); /* Fondo oscuro semi-transparente */
+        padding: 3rem; /* Más padding */
+        border-radius: 12px; /* Bordes más redondeados */
+        box-shadow: 0 8px 30px var(--shadow-dark); /* Sombra más oscura y pronunciada */
+        width: 100%;
+        max-width: 450px; /* Un poco más ancho */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+      }
+
+      .login-container img {
+        width: 150px; /* Más grande el logo */
+        height: 150px;
+        margin-bottom: 2rem; /* Más margen */
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--color-accent-blue); /* Borde con color de acento */
+        box-shadow: 0 0 15px rgba(52, 152, 219, 0.6); /* Sombra azul para el logo */
+      }
+
+      .login-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem; /* Más espacio entre inputs */
+      }
+
+      .login-form input[type="text"],
+      .login-form input[type="password"] {
+        width: calc(100% - 24px); /* Ajusta el padding */
+        padding: 14px 12px; /* Más padding */
+        border: 1px solid var(--input-border-color); /* Borde más oscuro */
+        border-radius: 6px; /* Bordes ligeramente más redondeados */
+        font-size: 1.1rem; /* Fuente más grande */
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ); /* Fondo input ligeramente transparente */
+        color: var(--color-link-text); /* Texto del input claro */
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+      }
+
+      .login-form input[type="text"]:focus,
+      .login-form input[type="password"]:focus {
+        border-color: var(
+          --input-focus-border
+        ); /* Borde de acento al enfocar */
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.1
+        ); /* Fondo input más claro al enfocar */
+        outline: none;
+        box-shadow: 0 0 8px var(--input-focus-border); /* Sombra sutil al enfocar */
+      }
+
+      /* Placeholder text color */
+      .login-form input::placeholder {
+        color: rgba(
+          236,
+          240,
+          241,
+          0.7
+        ); /* Color del placeholder más sutil y claro */
+      }
+
+      .btn-submit {
+        background-color: var(--button-bg); /* Color de acento para el botón */
+        color: var(--color-link-hover-text); /* Texto blanco puro */
+        padding: 15px 25px; /* Más padding */
+        border: none;
+        border-radius: 8px; /* Bordes más redondeados */
+        font-size: 1.2rem; /* Fuente más grande */
+        font-weight: 700; /* Negrita */
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease,
+          box-shadow 0.3s ease;
+        margin-top: 1.5rem; /* Más margen */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Sombra para el botón */
+      }
+
+      .btn-submit:hover {
+        background-color: var(
+          --button-hover-bg
+        ); /* Tono más oscuro al pasar el ratón */
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Sombra más pronunciada al hover */
+      }
+
+      .signup-text {
+        margin-top: 2rem; /* Más margen */
+        font-size: 1.05rem; /* Tamaño de fuente ligeramente más grande */
+        color: var(--color-link-text); /* Texto claro */
+      }
+
+      .signup-text a {
+        color: var(--color-accent-blue); /* Enlace con color de acento */
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease, text-decoration 0.3s ease;
+      }
+
+      .signup-text a:hover {
+        color: #6cbff8; /* Un azul ligeramente más claro al pasar el ratón */
+        text-decoration: underline;
+      }
+
+      .message {
+        margin-top: 1.5rem; /* Más margen */
+        padding: 12px; /* Más padding */
+        border-radius: 8px; /* Bordes más redondeados */
+        font-weight: bold;
+        font-size: 1rem;
+        transition: opacity 0.4s ease, background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .message.success {
+        background-color: rgba(
+          26,
+          188,
+          156,
+          0.2
+        ); /* Verde esmeralda transparente */
+        color: var(--color-accent-green); /* Texto verde esmeralda */
+        border: 1px solid var(--color-accent-green);
+      }
+
+      .message.error {
+        background-color: rgba(
+          192,
+          57,
+          43,
+          0.2
+        ); /* Rojo ladrillo transparente */
+        color: var(--color-logout-button); /* Texto rojo ladrillo */
+        border: 1px solid var(--color-logout-button);
+      }
+
+      .message.loading {
+        background-color: rgba(52, 152, 219, 0.2); /* Azul transparente */
+        color: var(--color-accent-blue); /* Texto azul */
+        border: 1px solid var(--color-accent-blue);
+      }
+
+      /* Media Queries para Responsividad */
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 2.2rem;
+        }
+
+        .header p {
+          font-size: 1.1rem;
+        }
+
+        .login-container {
+          margin: 1rem;
+          padding: 2rem; /* Ajustar padding */
+          max-width: 90%; /* Ocupar más ancho en móvil */
+        }
+
+        .login-container img {
+          width: 120px;
+          height: 120px;
+        }
+
+        .login-form input[type="text"],
+        .login-form input[type="password"],
+        .btn-submit {
+          padding: 12px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>SERVIPOR2022C.A</h1>
+      <p>Servicios de atención portuaria 2022c.a</p>
+      <hr />
+    </div>
+
+    <div class="login-container">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/11284/11284777.png"
+        alt="Logo de SERVIPOR2022C.A"
+      />
+      <form class="login-form" id="loginForm">
+        <input
+          type="text"
+          id="correo"
+          name="correo"
+          placeholder="Correo electrónico"
+          required
+        />
+        <input
+          type="password"
+          id="contrasena"
+          name="contrasena"
+          placeholder="Contraseña"
+          required
+        />
+        <button type="submit" class="btn-submit" id="loginBtn">
+          Iniciar Sesión
+        </button>
+      </form>
+      <div id="message" class="message" style="display: none"></div>
+    </div>
+    <!-- Inclusión temporal: evitar llamada real al backend en el submit de login.
+         Comentamos la inclusión del script real (login.js) para poder revertirlo luego. -->
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+    <!-- Script TEMPORAL: intercepta el click en #loginBtn o .btn-login, guarda un token de desarrollo en localStorage y redirige a menu.html -->
+    <!--<script src="{{ url_for('static', filename='js/shortcut_login.js') }}"></script> -->
+  </body>
+</html>

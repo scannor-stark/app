@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "animejs": "^4.0.2",
+    "isomorphic-webcrypto": "^2.3.8"
+  }
+}
